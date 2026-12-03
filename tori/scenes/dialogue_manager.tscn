@@ -84,8 +84,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2h45r"]
-size = Vector2(136, 104)
+[sub_resource type="CircleShape2D" id="CircleShape2D_g1dyc"]
+radius = 88.68484
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m3v6d"]
 atlas = ExtResource("4_pfpkg")
@@ -148,6 +148,9 @@ animations = [{
 "name": &"Idle",
 "speed": 5.0
 }]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1fx8u"]
+radius = 92.0489
 
 [sub_resource type="Animation" id="Animation_5hf3l"]
 length = 0.001
@@ -684,7 +687,7 @@ frame_progress = 0.9607012
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonContainer/GreenButton" unique_id=80222025]
 position = Vector2(0, -2)
-shape = SubResource("RectangleShape2D_2h45r")
+shape = SubResource("CircleShape2D_g1dyc")
 
 [node name="RedButton" type="Area2D" parent="ButtonContainer" unique_id=99498587]
 position = Vector2(760, 78)
@@ -698,7 +701,7 @@ frame_progress = 0.52276474
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonContainer/RedButton" unique_id=573854126]
 position = Vector2(0, -2)
-shape = SubResource("RectangleShape2D_2h45r")
+shape = SubResource("CircleShape2D_1fx8u")
 
 [node name="NPC Images" type="Control" parent="." unique_id=1654718696]
 layout_mode = 3
