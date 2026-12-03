@@ -33,3 +33,4 @@ class_name DialogueData #Lets other scripts recognize the name DialogueData
 #0 is npc 1
 #1 is npc 2
 #2 is npc 3
+#3 is npc 4

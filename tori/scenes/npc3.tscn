@@ -4,36 +4,36 @@
 [ext_resource type="Script" uid="uid://7j4rqdm485bs" path="res://scripts/npcScript.gd" id="2_rjfh7"]
 [ext_resource type="Resource" uid="uid://chmu4kuwxtsfh" path="res://scenes/dialogue/npc_3_dialogue.tres" id="3_7h8xb"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6axe0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_maba5"]
 atlas = ExtResource("1_184tl")
 region = Rect2(0, 0, 540, 540)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1n70y"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_iaw1p"]
 atlas = ExtResource("1_184tl")
 region = Rect2(540, 0, 540, 540)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c0u8k"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7sld"]
 atlas = ExtResource("1_184tl")
 region = Rect2(1080, 0, 540, 540)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ktlip"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqqfb"]
 atlas = ExtResource("1_184tl")
 region = Rect2(1620, 0, 540, 540)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_2h45r"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_22yht"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6axe0")
+"texture": SubResource("AtlasTexture_maba5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1n70y")
+"texture": SubResource("AtlasTexture_iaw1p")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_c0u8k")
+"texture": SubResource("AtlasTexture_j7sld")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ktlip")
+"texture": SubResource("AtlasTexture_pqqfb")
 }],
 "loop": 1,
 "name": &"default",
@@ -43,7 +43,7 @@ animations = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_fgppf"]
 
 [node name="npc3" type="AnimatedSprite3D" unique_id=1461166397]
-sprite_frames = SubResource("SpriteFrames_2h45r")
+sprite_frames = SubResource("SpriteFrames_22yht")
 autoplay = "default"
 frame = 1
 frame_progress = 0.9915281

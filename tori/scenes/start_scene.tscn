@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://c485kc6iyrfv5"]
 
 [ext_resource type="Script" uid="uid://d2dd76vos70lu" path="res://scripts/dialogue_manager_2.gd" id="1_u7rsi"]
-[ext_resource type="FontFile" uid="uid://ce1iq1jschyq3" path="res://assets/fonts/Bungee-Regular.ttf" id="2_0kdh5"]
 [ext_resource type="AudioStream" uid="uid://dshq87qo6x64g" path="res://assets/audio/tuffMusic.mp3" id="2_i331m"]
+[ext_resource type="FontFile" uid="uid://x8cc8xwt0wft" path="res://assets/fonts/PhantomGuardiansCoolGamingBold-q2Rlx.otf" id="2_sg87u"]
 [ext_resource type="AudioStream" uid="uid://bihvw0iwjqfyf" path="res://assets/audio/clickAudio.wav" id="3_0kdh5"]
 [ext_resource type="Script" uid="uid://cy24ev2qh3ekl" path="res://scripts/start_button.gd" id="3_sg87u"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sg87u"]
+font = ExtResource("2_sg87u")
 font_size = 32
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sg87u"]
@@ -15,7 +16,7 @@ border_width_left = 10
 border_width_top = 10
 border_width_right = 10
 border_width_bottom = 10
-border_color = Color(0.2097784, 0.34007454, 0.25860676, 1)
+border_color = Color(0.43834972, 0.5695854, 7.70092e-07, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -131,8 +132,8 @@ offset_right = 135.0
 offset_bottom = 459.0
 grow_horizontal = 2
 scale = Vector2(0.6934446, 0.53825307)
-theme_override_fonts/font = ExtResource("2_0kdh5")
-theme_override_font_sizes/font_size = 64
+theme_override_fonts/font = ExtResource("2_sg87u")
+theme_override_font_sizes/font_size = 80
 theme_override_styles/normal = SubResource("StyleBoxFlat_sg87u")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_2525w")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2l3yw")
@@ -140,13 +141,13 @@ text = "Start"
 script = ExtResource("3_sg87u")
 
 [node name="TORI" type="Label" parent="DialogueManager2" unique_id=825556283]
-offset_left = 378.0
-offset_top = 171.0
-offset_right = 728.0
-offset_bottom = 341.0
+offset_left = 403.0
+offset_top = 139.0
+offset_right = 753.0
+offset_bottom = 365.0
 theme_override_colors/font_color = Color(0.9864964, 0.4844172, 5.7756904e-07, 1)
-theme_override_fonts/font = ExtResource("2_0kdh5")
-theme_override_font_sizes/font_size = 128
+theme_override_fonts/font = ExtResource("2_sg87u")
+theme_override_font_sizes/font_size = 192
 text = "TORI"
 
 [node name="TuffMusic" type="AudioStreamPlayer2D" parent="." unique_id=235998355]

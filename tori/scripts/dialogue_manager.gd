@@ -1,4 +1,12 @@
 extends CanvasLayer
+#MAIN NOTES (THESE ARE NOT CONNECTED TO THE NPC'S IN THE SCENES:
+#THESE ARE THE POTRAITS
+#NPC1 = VILLAGER
+#NPC2 = LIEUTENANT
+#NPC3 = SOCIAL CITIZEN
+#NPC4 = SEER
+#NPC5 = WEALTHY CITIZEN
+#ADVISOR = ADVISOR
 
 #Signal for NPC Deletion once Dialogue is over
 signal dialogue_finished #THIS WILL BE SENT TO THE FUNCTION IN npcScript
@@ -6,6 +14,27 @@ signal dialogue_finished #THIS WILL BE SENT TO THE FUNCTION IN npcScript
 #Dialogue Stuff
 @onready var dialogueBox: Control = $DialogueBox
 @onready var dialogueText: Label = $DialogueBox/DialogueText
+
+#Player Dialogue Borders
+@onready var border_1: ColorRect = $DialogueBox/Border1
+@onready var border_2: ColorRect = $DialogueBox/Border2
+@onready var border_3: ColorRect = $DialogueBox/Border3
+@onready var border_4: ColorRect = $DialogueBox/Border4
+
+#NPC NPC Borders
+@onready var npc_1_border: TextureRect = $"NPC Images/NPC1Border"
+@onready var npc_2_border: TextureRect = $"NPC Images/NPC2Border"
+@onready var npc_3_border: TextureRect = $"NPC Images/NPC3Border"
+@onready var npc_4_border: TextureRect = $"NPC Images/NPC4Border"
+@onready var advisor_border: TextureRect = $"NPC Images/AdvisorBorder"
+
+#NPC Border Bools
+var npc1_border_is_active: bool = false
+var npc2_border_is_active: bool = false
+var npc3_border_is_active: bool = false
+var npc4_border_is_active: bool = false
+var npc5_border_is_active: bool = false
+var advisor_border_is_active: bool = false
 
 #Dialogue Buttons
 @onready var green_button: Area2D = $ButtonContainer/GreenButton
@@ -38,12 +67,14 @@ var isBranchDialogue: bool = false #checks whether the player is currently readi
 @onready var npc_1: TextureRect = $"NPC Images/NPC1"
 @onready var npc_2: TextureRect = $"NPC Images/NPC2"
 @onready var npc_3: TextureRect = $"NPC Images/NPC3"
+@onready var npc_4: TextureRect = $"NPC Images/NPC4"
 @onready var advisor_npc: TextureRect = $"NPC Images/AdvisorNPC"
 
 #Animation Players
 @onready var npc_1_animation_player: AnimationPlayer = $NPC1_AnimationPlayer
 @onready var npc_2_animation_player: AnimationPlayer = $NPC2_AnimationPlayer
 @onready var npc_3_animation_player: AnimationPlayer = $NPC3_AnimationPlayer
+@onready var npc_4_animation_player: AnimationPlayer = $NPC4_AnimationPlayer
 @onready var advisor_npc_animation_player: AnimationPlayer = $AdvisorNPC_AnimationPlayer
 
 #Current NPC Portrait
@@ -69,10 +100,22 @@ func _ready() -> void:
 	npc_1.hide()
 	npc_2.hide()
 	npc_3.hide()
+	npc_4.hide()
 	advisor_npc.hide()
 	
 	green_text.hide()
 	red_text.hide()
+	
+	#Hide Player/NPC Borders
+	border_1.hide()
+	border_2.hide()
+	border_3.hide()
+	border_4.hide()
+	npc_1_border.hide()
+	npc_2_border.hide()
+	npc_3_border.hide()
+	npc_4_border.hide()
+	advisor_border.hide()
 	
 	#Connect button signals
 	#THIS IS WHERE WE GET THE SIGNAL FROM THE BUTTONS AND ITS THEN CONNECTED TO THIS FUNCTION IN THE ()
@@ -93,6 +136,10 @@ func startDialogue(data: DialogueData):
 	isDialogueActive = true #used to control input like our mouse clicks and makes dialogue active
 	showChoicesAfterDialogue = true #tells the dialogue system that GREEN and RED choices should appear after the opening dialogue
 	
+	#Clear previous dialogue text
+	dialogueText.text = ""
+	dialogueText.visible_characters = 0
+	
 	#UI Control
 	dialogueBox.visible = true
 	green_button.visible = false
@@ -105,10 +152,29 @@ func startDialogue(data: DialogueData):
 	npc_1.hide()
 	npc_2.hide()
 	npc_3.hide()
+	npc_4.hide()
 	advisor_npc.hide()
 	
 	#Reset Advisor
 	advisor_portrait_active = false
+	
+	#Reset NPC Border Bools
+	npc1_border_is_active = false
+	npc2_border_is_active = false
+	npc3_border_is_active = false
+	npc4_border_is_active = false
+	advisor_border_is_active = false
+	
+	#Hide Player/NPC Borders AGAIN
+	border_1.hide()
+	border_2.hide()
+	border_3.hide()
+	border_4.hide()
+	npc_1_border.hide()
+	npc_2_border.hide()
+	npc_3_border.hide()
+	npc_4_border.hide()
+	advisor_border.hide()
 	
 	#Select which NPC portrait to use
 	select_npc_portrait()
@@ -117,6 +183,20 @@ func startDialogue(data: DialogueData):
 	if currentDialogueData.useNPCPortrait == true:
 		current_npc_portrait.show()
 		current_npc_animation_player.play("pop_up")
+		
+		#Wait until the animation finishes
+		await current_npc_animation_player.animation_finished
+		
+		#Activate the correct NPC border
+		match currentDialogueData.NPCPortrait:
+			0:
+				npc1_border_is_active = true
+			1:
+				npc2_border_is_active = true
+			2:
+				npc3_border_is_active = true
+			3:
+				npc4_border_is_active = true
 	
 	#Show Advisor immediately if enabled
 	if currentDialogueData.useAdvisorPortrait == true:
@@ -129,7 +209,10 @@ func startDialogue(data: DialogueData):
 	
 	#Dialogue Text
 	dialogueText.text = dialogueLines[currentLineIndex]
-	dialogueText.visible_characters = 0 #Start Dialoge Text in Dialogue Box at blank
+	
+	#Check who's talking
+	check_speaker()
+	
 	timer.start() #Used to create that typing animation and the time it takes to go to the next letter
 
 
@@ -172,6 +255,9 @@ func advanceDialogue():
 		
 		dialogueText.text = dialogueLines[currentLineIndex]
 		
+		#Check who's talking
+		check_speaker()
+		
 		#Check if Advisor should appear on this line
 		check_advisor_portrait()
 		
@@ -193,8 +279,19 @@ func advanceDialogue():
 		
 		timer.stop()
 		
-		#Check if the YES or NO dialogue has finished
-		if isBranchDialogue == true:
+		#Check if the GREEN or RED dialogue has finished
+		if isBranchDialogue == true: 
+			
+			#Hide all npc/text borders:
+			border_1.hide()
+			border_2.hide()
+			border_3.hide()
+			border_4.hide()
+			npc_1_border.hide()
+			npc_2_border.hide()
+			npc_3_border.hide()
+			npc_4_border.hide()
+			advisor_border.hide()
 			
 			#NPC Portrait Pop Down Animations
 			if currentDialogueData.useNPCPortrait == true:
@@ -214,7 +311,9 @@ func advanceDialogue():
 			npc_1.hide()
 			npc_2.hide()
 			npc_3.hide()
+			npc_4.hide()
 			advisor_npc.hide()
+			
 			
 			#Hide dialogue box AFTER animations finish
 			dialogueBox.hide()
@@ -286,6 +385,10 @@ func playBranchDialogue(lines: Array[String]):
 	dialogueText.show() #Show regular dialogue again
 
 	dialogueText.text = dialogueLines[currentLineIndex]
+	
+	#Check who's talking
+	check_speaker()
+	
 	dialogueText.visible_characters = 0
 
 	isDialogueActive = true
@@ -301,6 +404,14 @@ func check_advisor_portrait():
 			advisor_npc_animation_player.play("pop_up")
 			advisor_portrait_active = true
 			
+			#Wait for animation to finish
+			await advisor_npc_animation_player.animation_finished
+			
+			#Activate Advisor Border
+			advisor_border_is_active = true
+			
+			#Check who's talking again
+			check_speaker()
 	
 	if advisor_portrait_active == true and isBranchDialogue == false:
 		if currentDialogueData.advisorDisappearAtLine == currentLineIndex + 1:
@@ -327,3 +438,86 @@ func select_npc_portrait():
 		2:
 			current_npc_portrait = npc_3
 			current_npc_animation_player = npc_3_animation_player
+		
+		3:
+			current_npc_portrait = npc_4
+			current_npc_animation_player = npc_4_animation_player
+
+
+#Checks who's currently talking
+func check_speaker():
+	#Hide all borders first
+	border_1.hide()
+	border_2.hide()
+	border_3.hide()
+	border_4.hide()
+	npc_1_border.hide()
+	npc_2_border.hide()
+	npc_3_border.hide()
+	npc_4_border.hide()
+	advisor_border.hide()
+	
+	#Check if the player is talking (begin_with is a string function that checks what the string can start with and acts like a bool)
+	if dialogueLines[currentLineIndex].begins_with("You"):
+		
+		#Show the borders
+		border_1.show()
+		border_2.show()
+		border_3.show()
+		border_4.show()
+	
+	else:
+		
+		#Hide the borders
+		border_1.hide()
+		border_2.hide()
+		border_3.hide()
+		border_4.hide()
+	
+	
+	#Villager Border
+	if dialogueLines[currentLineIndex].begins_with("Villager"):
+		if npc1_border_is_active == true:
+			npc_1_border.show()
+		
+		else:
+			npc_1_border.hide()
+	
+	#Lieutenant Border
+	elif dialogueLines[currentLineIndex].begins_with("Lieutenant"):
+		if npc2_border_is_active == true:
+			npc_2_border.show()
+		
+		else:
+			npc_2_border.hide()
+	
+	#Social Citizen Border
+	elif dialogueLines[currentLineIndex].begins_with("Social"):
+		if npc3_border_is_active == true:
+			npc_3_border.show()
+		
+		else:
+			npc_3_border.hide()
+	
+	#Seer Border
+	elif dialogueLines[currentLineIndex].begins_with("Seer"):
+		if npc4_border_is_active == true:
+			npc_4_border.show()
+		
+		else:
+			npc_4_border.hide()
+	
+	#Advisor Border
+	elif dialogueLines[currentLineIndex].begins_with("Advisor"):
+		if advisor_border_is_active == true:
+			advisor_border.show()
+		
+		else:
+			advisor_border.hide()
+	
+	#Wealthy Citizen Border
+	#elif dialogueLines[currentLineIndex].begins_with("Wealthy"):
+		#npc_1_border.show()
+	
+	#else:
+		#npc_1_border.hide()

@@ -2,60 +2,53 @@
 
 [ext_resource type="Script" uid="uid://cbb0fd5c2datf" path="res://scripts/dialogue_manager.gd" id="1_jbixp"]
 [ext_resource type="Script" uid="uid://cp7v1h4k4mxtb" path="res://scripts/dialogue_buttons.gd" id="2_61474"]
-[ext_resource type="Texture2D" uid="uid://d1nrr22yye03j" path="res://assets/images/sprites/GreensButton-Sheet.png" id="3_ercc2"]
-[ext_resource type="Texture2D" uid="uid://dpda6j6k35yfg" path="res://assets/images/sprites/RedsButton-Sheet.png" id="4_pfpkg"]
+[ext_resource type="FontFile" uid="uid://x8cc8xwt0wft" path="res://assets/fonts/PhantomGuardiansCoolGamingBold-q2Rlx.otf" id="2_ni401"]
+[ext_resource type="Texture2D" uid="uid://dglugasrmy7ee" path="res://assets/images/sprites/green_button_sheet.png" id="3_ercc2"]
+[ext_resource type="Texture2D" uid="uid://eg3ognfgqflw" path="res://assets/images/sprites/red_button_sheet.png" id="4_pfpkg"]
 [ext_resource type="Texture2D" uid="uid://cf1u5h8b7fim2" path="res://assets/images/sprites/old_villager_npc.png" id="5_ercc2"]
 [ext_resource type="Texture2D" uid="uid://cugxuqn5btpd6" path="res://assets/images/sprites/lieutenant_npc.png" id="6_ercc2"]
+[ext_resource type="Texture2D" uid="uid://ce28s6j2bkwf" path="res://assets/images/sprites/old_villager_border.png" id="7_cwijx"]
 [ext_resource type="Texture2D" uid="uid://d1n45j7d2ud3k" path="res://assets/images/sprites/social_citizen_npc.png" id="7_ercc2"]
 [ext_resource type="AudioStream" uid="uid://bihvw0iwjqfyf" path="res://assets/audio/clickAudio.wav" id="7_jf0e1"]
 [ext_resource type="Texture2D" uid="uid://6llaxfybbfp6" path="res://assets/images/sprites/advisor_npc.png" id="8_ercc2"]
+[ext_resource type="Texture2D" uid="uid://cty266vwv1rol" path="res://assets/images/sprites/seer_npc.png" id="8_pfpkg"]
+[ext_resource type="Texture2D" uid="uid://724p3v8hq8y1" path="res://assets/images/sprites/lieutenant_border.png" id="9_l6q0n"]
+[ext_resource type="Texture2D" uid="uid://cwctxc4ogeum6" path="res://assets/images/sprites/social_citizen_border.png" id="11_l6q0n"]
+[ext_resource type="FontFile" uid="uid://ce1iq1jschyq3" path="res://assets/fonts/Bungee-Regular.ttf" id="11_qbc2s"]
+[ext_resource type="Texture2D" uid="uid://buc7y6h87di47" path="res://assets/images/sprites/advisor_border.png" id="11_sxg8s"]
+[ext_resource type="Texture2D" uid="uid://brqm1e8gjp2ci" path="res://assets/images/sprites/seer_border.png" id="13_yufoy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2h45r"]
+font = ExtResource("2_ni401")
 font_size = 32
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t6t0s"]
 atlas = ExtResource("3_ercc2")
-region = Rect2(0, 0, 150, 150)
+region = Rect2(0, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ni401"]
 atlas = ExtResource("3_ercc2")
-region = Rect2(150, 0, 150, 150)
+region = Rect2(192, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qbc2s"]
 atlas = ExtResource("3_ercc2")
-region = Rect2(300, 0, 150, 150)
+region = Rect2(384, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sxg8s"]
 atlas = ExtResource("3_ercc2")
-region = Rect2(450, 0, 150, 150)
+region = Rect2(576, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cwijx"]
 atlas = ExtResource("3_ercc2")
-region = Rect2(600, 0, 150, 150)
+region = Rect2(768, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l6q0n"]
 atlas = ExtResource("3_ercc2")
-region = Rect2(750, 0, 150, 150)
+region = Rect2(960, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yufoy"]
 atlas = ExtResource("3_ercc2")
-region = Rect2(900, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_m3v6d"]
-atlas = ExtResource("3_ercc2")
-region = Rect2(1050, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n6cyw"]
-atlas = ExtResource("3_ercc2")
-region = Rect2(1200, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wgp6g"]
-atlas = ExtResource("3_ercc2")
-region = Rect2(1350, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2i6ea"]
-atlas = ExtResource("3_ercc2")
-region = Rect2(0, 0, 150, 150)
+region = Rect2(0, 0, 192, 192)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2h45r"]
 animations = [{
@@ -77,18 +70,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_l6q0n")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yufoy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_m3v6d")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_n6cyw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wgp6g")
 }],
 "loop": 1,
 "name": &"Hover",
@@ -96,7 +77,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2i6ea")
+"texture": SubResource("AtlasTexture_yufoy")
 }],
 "loop": 1,
 "name": &"Idle",
@@ -106,82 +87,54 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2h45r"]
 size = Vector2(136, 104)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3v6d"]
+atlas = ExtResource("4_pfpkg")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6cyw"]
+atlas = ExtResource("4_pfpkg")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgp6g"]
+atlas = ExtResource("4_pfpkg")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2i6ea"]
+atlas = ExtResource("4_pfpkg")
+region = Rect2(576, 0, 192, 192)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_uiwwh"]
 atlas = ExtResource("4_pfpkg")
-region = Rect2(0, 0, 150, 150)
+region = Rect2(768, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y5p1q"]
 atlas = ExtResource("4_pfpkg")
-region = Rect2(150, 0, 150, 150)
+region = Rect2(960, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vgemh"]
 atlas = ExtResource("4_pfpkg")
-region = Rect2(300, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vgyrp"]
-atlas = ExtResource("4_pfpkg")
-region = Rect2(450, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8i1dc"]
-atlas = ExtResource("4_pfpkg")
-region = Rect2(600, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bs0vg"]
-atlas = ExtResource("4_pfpkg")
-region = Rect2(750, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iudf7"]
-atlas = ExtResource("4_pfpkg")
-region = Rect2(900, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6jbrq"]
-atlas = ExtResource("4_pfpkg")
-region = Rect2(1050, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_15uox"]
-atlas = ExtResource("4_pfpkg")
-region = Rect2(1200, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ug1r4"]
-atlas = ExtResource("4_pfpkg")
-region = Rect2(1350, 0, 150, 150)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i7sd4"]
-atlas = ExtResource("4_pfpkg")
-region = Rect2(0, 0, 150, 150)
+region = Rect2(0, 0, 192, 192)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tsmfw"]
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_m3v6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6cyw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgp6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2i6ea")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_uiwwh")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y5p1q")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vgemh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vgyrp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8i1dc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bs0vg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iudf7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6jbrq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_15uox")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ug1r4")
 }],
 "loop": 1,
 "name": &"Hover",
@@ -189,7 +142,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_i7sd4")
+"texture": SubResource("AtlasTexture_vgemh")
 }],
 "loop": 1,
 "name": &"Idle",
@@ -205,10 +158,22 @@ tracks/0/path = NodePath("NPC Images/NPC1:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": []
+"values": [Vector2(859, 165)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPC Images/NPC1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_507jh"]
@@ -225,6 +190,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(859, 165), Vector2(859, 653)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPC Images/NPC1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_jf0e1"]
 resource_name = "pop_up"
@@ -239,6 +216,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(859, 657), Vector2(859, 165)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPC Images/NPC1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jcw1y"]
@@ -262,6 +251,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(859, 165)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_ni401"]
 resource_name = "pop_down"
@@ -277,6 +278,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(859, 165), Vector2(859, 652)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_qbc2s"]
 resource_name = "pop_up"
@@ -291,6 +304,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(859, 657), Vector2(859, 165)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_sxg8s"]
@@ -314,6 +339,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(859, 165)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC3:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_l6q0n"]
 resource_name = "pop_down"
@@ -328,6 +365,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(859, 165), Vector2(859, 655)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC3:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_yufoy"]
@@ -344,12 +393,112 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(859, 653), Vector2(859, 165)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC3:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m3v6d"]
 _data = {
 &"RESET": SubResource("Animation_cwijx"),
 &"pop_down": SubResource("Animation_l6q0n"),
 &"pop_up": SubResource("Animation_yufoy")
+}
+
+[sub_resource type="Animation" id="Animation_sxg8s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../NPC Images/NPC4:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(859, 165)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC4:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_m3v6d"]
+resource_name = "pop_down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../NPC Images/NPC4:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(859, 165), Vector2(859, 653)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC4:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_n6cyw"]
+resource_name = "pop_up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../NPC Images/NPC4:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0009999999, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(859, 653), Vector2(859, 165)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC4:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wgp6g"]
+_data = {
+&"RESET": SubResource("Animation_sxg8s"),
+&"pop_down": SubResource("Animation_m3v6d"),
+&"pop_up": SubResource("Animation_n6cyw")
 }
 
 [sub_resource type="Animation" id="Animation_jcw1y"]
@@ -366,6 +515,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(6, 165)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPC Images/AdvisorNPC:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_ercc2"]
 resource_name = "pop_down"
@@ -380,6 +541,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(6, 165), Vector2(6, 655)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPC Images/AdvisorNPC:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_pfpkg"]
@@ -396,6 +569,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(6, 663), Vector2(6, 165)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPC Images/AdvisorNPC:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_t6t0s"]
 _data = {
@@ -408,7 +593,7 @@ _data = {
 script = ExtResource("1_jbixp")
 
 [node name="DialogueBox" type="Control" parent="." unique_id=1998505643]
-z_index = 1
+z_index = 2
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 3
 anchors_preset = 12
@@ -427,11 +612,53 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
+[node name="Border1" type="ColorRect" parent="DialogueBox" unique_id=1306964841]
+z_index = 4
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 4.0
+grow_horizontal = 2
+color = Color(18.892157, 18.892157, 18.892157, 1)
+
+[node name="Border2" type="ColorRect" parent="DialogueBox" unique_id=259161729]
+z_index = 4
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(18.892157, 18.892157, 18.892157, 1)
+
+[node name="Border3" type="ColorRect" parent="DialogueBox" unique_id=990735549]
+z_index = 4
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 1.0
+grow_vertical = 2
+color = Color(18.892157, 18.892157, 18.892157, 1)
+
+[node name="Border4" type="ColorRect" parent="DialogueBox" unique_id=1355322101]
+z_index = 4
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+grow_horizontal = 0
+grow_vertical = 2
+color = Color(18.892157, 18.892157, 18.892157, 1)
+
 [node name="DialogueText" type="Label" parent="DialogueBox" unique_id=662025322]
 layout_mode = 0
-offset_right = 1157.0
+offset_left = 2.0
+offset_right = 1151.0
 offset_bottom = 106.0
-text = "This is the dialogue text!"
 label_settings = SubResource("LabelSettings_2h45r")
 autowrap_mode = 3
 
@@ -446,26 +673,28 @@ grow_horizontal = 2
 grow_vertical = 0
 
 [node name="GreenButton" type="Area2D" parent="ButtonContainer" unique_id=666438941]
-position = Vector2(372, 102)
+position = Vector2(391, 78)
 script = ExtResource("2_61474")
 buttonChoice = "GREEN"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ButtonContainer/GreenButton" unique_id=1426957851]
 sprite_frames = SubResource("SpriteFrames_2h45r")
 animation = &"Hover"
+frame_progress = 0.9607012
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonContainer/GreenButton" unique_id=80222025]
 position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_2h45r")
 
 [node name="RedButton" type="Area2D" parent="ButtonContainer" unique_id=99498587]
-position = Vector2(771, 102)
+position = Vector2(760, 78)
 script = ExtResource("2_61474")
 buttonChoice = "RED"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ButtonContainer/RedButton" unique_id=1238350122]
 sprite_frames = SubResource("SpriteFrames_tsmfw")
 animation = &"Hover"
+frame_progress = 0.52276474
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonContainer/RedButton" unique_id=573854126]
 position = Vector2(0, -2)
@@ -478,6 +707,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="NPC1" type="TextureRect" parent="NPC Images" unique_id=815420663]
+z_index = 1
 layout_mode = 0
 offset_left = 859.0
 offset_top = 165.0
@@ -486,7 +716,17 @@ offset_bottom = 1445.0
 scale = Vector2(0.22530001, 0.22530001)
 texture = ExtResource("5_ercc2")
 
+[node name="NPC1Border" type="TextureRect" parent="NPC Images" unique_id=1075255827]
+layout_mode = 0
+offset_left = 846.0
+offset_top = 163.0
+offset_right = 2125.997
+offset_bottom = 1443.0
+scale = Vector2(0.245, 0.225)
+texture = ExtResource("7_cwijx")
+
 [node name="NPC2" type="TextureRect" parent="NPC Images" unique_id=929159046]
+z_index = 1
 layout_mode = 0
 offset_left = 859.0
 offset_top = 165.0
@@ -495,7 +735,17 @@ offset_bottom = 1445.0
 scale = Vector2(0.22530001, 0.22530001)
 texture = ExtResource("6_ercc2")
 
+[node name="NPC2Border" type="TextureRect" parent="NPC Images" unique_id=2057129837]
+layout_mode = 0
+offset_left = 840.00006
+offset_top = 159.00002
+offset_right = 2119.997
+offset_bottom = 1439.0
+scale = Vector2(0.255, 0.235)
+texture = ExtResource("9_l6q0n")
+
 [node name="NPC3" type="TextureRect" parent="NPC Images" unique_id=1863941815]
+z_index = 1
 layout_mode = 0
 offset_left = 859.0
 offset_top = 165.0
@@ -504,14 +754,52 @@ offset_bottom = 1445.0
 scale = Vector2(0.22530001, 0.22530001)
 texture = ExtResource("7_ercc2")
 
+[node name="NPC3Border" type="TextureRect" parent="NPC Images" unique_id=7890267]
+layout_mode = 0
+offset_left = 847.0
+offset_top = 162.0
+offset_right = 2126.997
+offset_bottom = 1442.0
+scale = Vector2(0.245, 0.225)
+texture = ExtResource("11_l6q0n")
+
+[node name="NPC4" type="TextureRect" parent="NPC Images" unique_id=1313243448]
+z_index = 1
+layout_mode = 0
+offset_left = 859.0
+offset_top = 165.0
+offset_right = 2138.997
+offset_bottom = 1445.0
+scale = Vector2(0.225, 0.225)
+texture = ExtResource("8_pfpkg")
+
+[node name="NPC4Border" type="TextureRect" parent="NPC Images" unique_id=580358970]
+layout_mode = 0
+offset_left = 846.0
+offset_top = 163.0
+offset_right = 2125.997
+offset_bottom = 1443.0
+scale = Vector2(0.245, 0.225)
+texture = ExtResource("13_yufoy")
+
 [node name="AdvisorNPC" type="TextureRect" parent="NPC Images" unique_id=101850387]
+z_index = 1
 layout_mode = 0
 offset_left = 6.0
 offset_top = 165.0
 offset_right = 402.0
-offset_bottom = 546.00085
+offset_bottom = 546.0012
 scale = Vector2(0.7748891, 0.7748891)
 texture = ExtResource("8_ercc2")
+
+[node name="AdvisorBorder" type="TextureRect" parent="NPC Images" unique_id=419811]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 162.00002
+offset_right = 394.0
+offset_bottom = 543.001
+scale = Vector2(0.815, 0.775)
+texture = ExtResource("11_sxg8s")
 
 [node name="ChoiceText" type="Control" parent="." unique_id=1368075673]
 layout_mode = 3
@@ -527,6 +815,7 @@ offset_top = 553.0
 offset_right = 96.0
 offset_bottom = 576.0
 theme_override_colors/font_color = Color(0.24313726, 0.68235296, 0.40392157, 1)
+theme_override_fonts/font = ExtResource("11_qbc2s")
 theme_override_font_sizes/font_size = 24
 text = "Green Text"
 
@@ -538,6 +827,7 @@ offset_top = 605.0
 offset_right = 79.0
 offset_bottom = 628.0
 theme_override_colors/font_color = Color(0.6745098, 0.19607843, 0.19607843, 1)
+theme_override_fonts/font = ExtResource("11_qbc2s")
 theme_override_font_sizes/font_size = 24
 text = "Red Text"
 
@@ -554,6 +844,10 @@ libraries/ = SubResource("AnimationLibrary_sxg8s")
 [node name="NPC3_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=273909457]
 root_node = NodePath("../NPC2_AnimationPlayer")
 libraries/ = SubResource("AnimationLibrary_m3v6d")
+
+[node name="NPC4_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1297030480]
+root_node = NodePath("../NPC3_AnimationPlayer")
+libraries/ = SubResource("AnimationLibrary_wgp6g")
 
 [node name="AdvisorNPC_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1615757351]
 libraries/ = SubResource("AnimationLibrary_t6t0s")

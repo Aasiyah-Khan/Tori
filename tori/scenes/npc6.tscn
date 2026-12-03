@@ -42,7 +42,7 @@ animations = [{
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v506c"]
 
-[node name="npc_6" type="AnimatedSprite3D" unique_id=1461166397]
+[node name="npc6" type="AnimatedSprite3D" unique_id=1461166397]
 sprite_frames = SubResource("SpriteFrames_2h45r")
 autoplay = "default"
 frame = 1

@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://dnkw4ulx148kp"]
 
+[ext_resource type="Texture2D" uid="uid://d1l8augc4kpgx" path="res://assets/images/sprites/floor_texture.png" id="1_1emsb"]
 [ext_resource type="PackedScene" uid="uid://db4ukj4itk8w4" path="res://scenes/player_controller.tscn" id="1_q8e8a"]
+[ext_resource type="Texture2D" uid="uid://j0pnau6pd8b1" path="res://assets/images/sprites/wall_texture.png" id="2_s7och"]
 [ext_resource type="Script" uid="uid://7j4rqdm485bs" path="res://scripts/npcScript.gd" id="3_cvkkd"]
+[ext_resource type="Texture2D" uid="uid://63fco6b1qfgr" path="res://assets/images/sprites/ceiling_texture.png" id="3_maba5"]
 [ext_resource type="Resource" uid="uid://dlqas53w1ykks" path="res://scenes/dialogue/npc_1_dialogue.tres" id="4_22nl4"]
 [ext_resource type="Texture2D" uid="uid://vrkde6c7gunk" path="res://assets/images/sprites/walking_sprite-Sheet.png" id="4_66fl8"]
 [ext_resource type="PackedScene" uid="uid://d4hr4q3xnis81" path="res://scenes/dialogue_manager.tscn" id="4_cvkkd"]
@@ -11,6 +14,13 @@
 [ext_resource type="Resource" uid="uid://cxmaeoiv36yrp" path="res://scenes/dialogue/npc_5_dialogue.tres" id="8_76f3c"]
 [ext_resource type="AudioStream" uid="uid://cti01n1iqp0qi" path="res://assets/audio/Knocking.wav" id="10_yg7un"]
 [ext_resource type="AudioStream" uid="uid://datqqqgcd7ka4" path="res://assets/audio/doorClosed.wav" id="11_0lucv"]
+[ext_resource type="Resource" uid="uid://chmu4kuwxtsfh" path="res://scenes/dialogue/npc_3_dialogue.tres" id="11_s7och"]
+[ext_resource type="Resource" uid="uid://bhureavhulx5s" path="res://scenes/dialogue/npc_4_dialogue.tres" id="12_maba5"]
+[ext_resource type="Resource" uid="uid://djcv3xory3b25" path="res://scenes/dialogue/npc_6_dialogue.tres" id="14_iaw1p"]
+[ext_resource type="Resource" uid="uid://bj526ipklcwg7" path="res://scenes/dialogue/npc_7_dialogue.tres" id="15_j7sld"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_awbix"]
+albedo_texture = ExtResource("1_1emsb")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6axe0"]
 atlas = ExtResource("4_66fl8")
@@ -88,7 +98,159 @@ animations = [{
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_maba5"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_maba5"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iaw1p"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7sld"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqqfb"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(1620, 0, 540, 540)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_22yht"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_maba5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iaw1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7sld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqqfb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cvvtq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22yht"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvvtq"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjv8t"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alqh6"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(1620, 0, 540, 540)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qb64j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22yht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvvtq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjv8t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alqh6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eb2t4"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_iaw1p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qb64j"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eb2t4"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gaq07"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fugua"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(1620, 0, 540, 540)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x3qjl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qb64j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eb2t4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gaq07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fugua")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5rtrj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3qjl"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rtrj"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2utbc"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cpxs4"]
+atlas = ExtResource("4_66fl8")
+region = Rect2(1620, 0, 540, 540)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e0e3y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3qjl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rtrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2utbc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cpxs4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ypqbq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2h45r"]
 
@@ -110,26 +272,25 @@ spot_angle = 73.39789
 
 [node name="Map" type="Node3D" parent="." unique_id=39683633]
 
-[node name="ToriMap" type="CSGCombiner3D" parent="Map" unique_id=1426929622]
+[node name="WallTexture1" type="Sprite3D" parent="Map" unique_id=1146851877]
+transform = Transform3D(-2.3079606e-08, 1.0490733e-08, 4.5302978, -8.669908e-16, 0.23999998, -1.9802562e-07, -0.52799994, -7.152558e-09, -1.9802566e-07, -0.70000005, 0.65, -2.884846)
+texture = ExtResource("2_s7och")
 
-[node name="Plain" type="CSGBox3D" parent="Map/ToriMap" unique_id=1548006576]
-transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 3.4848459, 0, -0.050000012, -2.9848459)
-size = Vector3(1, 0.1, 2)
+[node name="WallTexture2" type="Sprite3D" parent="Map" unique_id=1909834371]
+transform = Transform3D(-2.3079606e-08, 1.0490733e-08, 4.5302978, -8.669908e-16, 0.23999998, -1.9802562e-07, -0.52799994, -7.152558e-09, -1.9802566e-07, 0.6999999, 0.65, -2.884846)
+texture = ExtResource("2_s7och")
 
-[node name="Wall1" type="CSGBox3D" parent="Map/ToriMap" unique_id=275991644]
-transform = Transform3D(0, -0.9999999, 0, 1.4999998, 2.9802322e-08, 0, 0, 0, 3.4848452, 0.79999995, 0.75, -2.9848459)
-size = Vector3(1, 0.1, 2)
+[node name="CeilingTexture" type="Sprite3D" parent="Map" unique_id=133125102]
+transform = Transform3D(0, -0.24, 0, -2.3079606e-08, -3.126482e-16, 4.530298, -0.5279999, -7.1525577e-09, -1.9802563e-07, -3.7252903e-08, 1.2499999, -2.884846)
+texture = ExtResource("3_maba5")
 
-[node name="Wall2" type="CSGBox3D" parent="Map/ToriMap" unique_id=1502766899]
-transform = Transform3D(0, -0.9999999, 0, 1.4999998, 2.9802322e-08, 0, 0, 0, 3.4848452, -0.8000001, 0.75, -2.9848459)
-size = Vector3(1, 0.1, 2)
-
-[node name="Roof" type="CSGBox3D" parent="Map/ToriMap" unique_id=1584994664]
-transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 3.4848459, 0, 1.55, -2.9848459)
-size = Vector3(1, 0.1, 2)
+[node name="CSGBox3D" type="CSGBox3D" parent="Map" unique_id=542677890]
+transform = Transform3D(1.5, 0, 0, 0, 85.64573, 0, 0, 0, 1.5, 0, -0.12424999, -2.875)
+size = Vector3(1, 0.001, 4.9)
+material = SubResource("StandardMaterial3D_awbix")
 
 [node name="PlayerController" parent="." unique_id=1549381582 instance=ExtResource("1_q8e8a")]
-transform = Transform3D(0.305, 0, 0, 0, 0.305, 0, 0, 0, 0.305, 0, 0.3, 0.3)
+transform = Transform3D(0.305, 0, 0, 0, 0.305, 0, 0, 0, 0.305, 0, 0.20000002, 0.3)
 collision_layer = 2
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=345007175]
@@ -141,17 +302,16 @@ autostart = true
 
 [node name="NPCManager" type="Node3D" parent="." unique_id=187450721 node_paths=PackedStringArray("npc_list", "player")]
 script = ExtResource("7_66fl8")
-npc_list = [NodePath("../NPC\'s/npc1"), NodePath("../NPC\'s/npc2"), NodePath("../NPC\'s/npc5")]
+npc_list = [NodePath("../NPC\'s/npc1"), NodePath("../NPC\'s/npc2"), NodePath("../NPC\'s/npc3"), NodePath("../NPC\'s/npc4"), NodePath("../NPC\'s/npc5"), NodePath("../NPC\'s/npc6"), NodePath("../NPC\'s/npc7")]
 player = NodePath("../PlayerController")
 
 [node name="NPC\'s" type="Node3D" parent="." unique_id=1900900094]
 
 [node name="npc1" type="AnimatedSprite3D" parent="NPC\'s" unique_id=1461166397 node_paths=PackedStringArray("player")]
-transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0.25, -6.2799997)
+transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0.17, -6.18)
 sprite_frames = SubResource("SpriteFrames_2h45r")
 autoplay = "default"
-frame = 1
-frame_progress = 0.9915281
+frame_progress = 0.9988753
 script = ExtResource("3_cvkkd")
 player = NodePath("../../PlayerController")
 dialogue_data = ExtResource("4_22nl4")
@@ -164,11 +324,11 @@ collision_mask = 2
 shape = SubResource("BoxShape3D_yg7un")
 
 [node name="npc2" type="AnimatedSprite3D" parent="NPC\'s" unique_id=1736347784 node_paths=PackedStringArray("player")]
-transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0.25, -6.2799997)
+transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0.17, -6.18)
 sprite_frames = SubResource("SpriteFrames_s7och")
 autoplay = "default"
-frame = 1
-frame_progress = 0.9915281
+frame = 2
+frame_progress = 0.56300795
 script = ExtResource("3_cvkkd")
 player = NodePath("../../PlayerController")
 dialogue_data = ExtResource("7_5pusj")
@@ -180,12 +340,44 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NPC\'s/npc2/Area3D" unique_id=2126491687]
 shape = SubResource("BoxShape3D_maba5")
 
-[node name="npc5" type="AnimatedSprite3D" parent="NPC\'s" unique_id=271933357 node_paths=PackedStringArray("player")]
-transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0.25, -6.2799997)
-sprite_frames = SubResource("SpriteFrames_s7och")
+[node name="npc3" type="AnimatedSprite3D" parent="NPC\'s" unique_id=690632303 node_paths=PackedStringArray("player")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.17, -6.18)
+sprite_frames = SubResource("SpriteFrames_22yht")
 autoplay = "default"
 frame = 1
 frame_progress = 0.9915281
+script = ExtResource("3_cvkkd")
+player = NodePath("../../PlayerController")
+dialogue_data = ExtResource("11_s7och")
+
+[node name="Area3D" type="Area3D" parent="NPC\'s/npc3" unique_id=742584470]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 6.427575, 0, 0, 0)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPC\'s/npc3/Area3D" unique_id=899198180]
+shape = SubResource("BoxShape3D_cvvtq")
+
+[node name="npc4" type="AnimatedSprite3D" parent="NPC\'s" unique_id=112400671 node_paths=PackedStringArray("player")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.17, -6.18)
+sprite_frames = SubResource("SpriteFrames_qb64j")
+autoplay = "default"
+frame = 1
+frame_progress = 0.9915281
+script = ExtResource("3_cvkkd")
+player = NodePath("../../PlayerController")
+dialogue_data = ExtResource("12_maba5")
+
+[node name="Area3D" type="Area3D" parent="NPC\'s/npc4" unique_id=1047746930]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 6.427575, 0, 0, 0)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPC\'s/npc4/Area3D" unique_id=1462455567]
+shape = SubResource("BoxShape3D_eb2t4")
+
+[node name="npc5" type="AnimatedSprite3D" parent="NPC\'s" unique_id=271933357 node_paths=PackedStringArray("player")]
+transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0.17, -6.18)
+sprite_frames = SubResource("SpriteFrames_s7och")
+autoplay = "default"
 script = ExtResource("3_cvkkd")
 player = NodePath("../../PlayerController")
 dialogue_data = ExtResource("8_76f3c")
@@ -196,6 +388,40 @@ collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NPC\'s/npc5/Area3D" unique_id=1431287696]
 shape = SubResource("BoxShape3D_iaw1p")
+
+[node name="npc6" type="AnimatedSprite3D" parent="NPC\'s" unique_id=1245777810 node_paths=PackedStringArray("player")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.17, -6.18)
+sprite_frames = SubResource("SpriteFrames_x3qjl")
+autoplay = "default"
+frame = 1
+frame_progress = 0.9915281
+script = ExtResource("3_cvkkd")
+player = NodePath("../../PlayerController")
+dialogue_data = ExtResource("14_iaw1p")
+
+[node name="Area3D" type="Area3D" parent="NPC\'s/npc6" unique_id=474255031]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 6.427575, 0, 0, 0)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPC\'s/npc6/Area3D" unique_id=545905607]
+shape = SubResource("BoxShape3D_5rtrj")
+
+[node name="npc7" type="AnimatedSprite3D" parent="NPC\'s" unique_id=124238554 node_paths=PackedStringArray("player")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.17, -6.18)
+sprite_frames = SubResource("SpriteFrames_e0e3y")
+autoplay = "default"
+frame = 1
+frame_progress = 0.9915281
+script = ExtResource("3_cvkkd")
+player = NodePath("../../PlayerController")
+dialogue_data = ExtResource("15_j7sld")
+
+[node name="Area3D" type="Area3D" parent="NPC\'s/npc7" unique_id=1989629165]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 6.427575, 0, 0, 0)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPC\'s/npc7/Area3D" unique_id=1702550087]
+shape = SubResource("BoxShape3D_ypqbq")
 
 [node name="testingAudio" type="AudioStreamPlayer3D" parent="." unique_id=356293927]
 stream = ExtResource("6_g0bdc")
@@ -222,4 +448,8 @@ shape = SubResource("BoxShape3D_2h45r")
 [connection signal="timeout" from="SpawnTimer" to="NPCManager" method="_on_spawn_timer_timeout"]
 [connection signal="body_entered" from="NPC\'s/npc1/Area3D" to="NPC\'s/npc1" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="NPC\'s/npc2/Area3D" to="NPC\'s/npc2" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="NPC\'s/npc3/Area3D" to="NPC\'s/npc3" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="NPC\'s/npc4/Area3D" to="NPC\'s/npc4" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="NPC\'s/npc5/Area3D" to="NPC\'s/npc5" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="NPC\'s/npc6/Area3D" to="NPC\'s/npc6" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="NPC\'s/npc7/Area3D" to="NPC\'s/npc7" method="_on_area_3d_body_entered"]
