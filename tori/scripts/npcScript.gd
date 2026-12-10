@@ -110,7 +110,7 @@ func _on_dialogue_finished(): #REMEMBER FUNCTION RUNS AFTER SIGNAL RECEIVED FROM
 		rotation.y = deg_to_rad(180)
 		
 		#Play walking animation again
-		play("default")
+		play("walking_away")
 		
 		
 		#OLD CODE

@@ -10,4 +10,5 @@ redDialogue = Array[String](["You - Thank you for the opportunity.", "You - Resp
 greenChoiceText = "Accept the offer"
 redChoiceText = "Decline the offer"
 advisorAppearsAtLine = 8
+NPCPortrait = 4
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

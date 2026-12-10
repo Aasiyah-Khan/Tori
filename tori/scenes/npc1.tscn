@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://vrkde6c7gunk" path="res://assets/images/sprites/walking_sprite-Sheet.png" id="1_sjcbi"]
 [ext_resource type="Script" uid="uid://7j4rqdm485bs" path="res://scripts/npcScript.gd" id="2_c0u8k"]
+[ext_resource type="Texture2D" uid="uid://4ai33f2pxt33" path="res://assets/images/sprites/walking_away_spritesheet.png" id="2_ktlip"]
 [ext_resource type="Resource" uid="uid://dlqas53w1ykks" path="res://scenes/dialogue/npc_1_dialogue.tres" id="3_ktlip"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6axe0"]
@@ -20,6 +21,22 @@ region = Rect2(1080, 0, 540, 540)
 atlas = ExtResource("1_sjcbi")
 region = Rect2(1620, 0, 540, 540)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6isdo"]
+atlas = ExtResource("2_ktlip")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kjoi"]
+atlas = ExtResource("2_ktlip")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13511"]
+atlas = ExtResource("2_ktlip")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afp5t"]
+atlas = ExtResource("2_ktlip")
+region = Rect2(1620, 0, 540, 540)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_2h45r"]
 animations = [{
 "frames": [{
@@ -36,7 +53,24 @@ animations = [{
 "texture": SubResource("AtlasTexture_ktlip")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6isdo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kjoi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13511")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afp5t")
+}],
+"loop": 1,
+"name": &"walking_away",
 "speed": 5.0
 }]
 
@@ -44,9 +78,9 @@ animations = [{
 
 [node name="npc1" type="AnimatedSprite3D" unique_id=1461166397]
 sprite_frames = SubResource("SpriteFrames_2h45r")
-autoplay = "default"
-frame = 1
-frame_progress = 0.9915281
+animation = &"walking"
+autoplay = "walking"
+frame_progress = 0.24814343
 script = ExtResource("2_c0u8k")
 dialogue_data = ExtResource("3_ktlip")
 

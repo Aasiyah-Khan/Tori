@@ -1,8 +1,25 @@
 [gd_scene format=3 uid="uid://ccb76xxbx5ut"]
 
+[ext_resource type="Texture2D" uid="uid://4ai33f2pxt33" path="res://assets/images/sprites/walking_away_spritesheet.png" id="1_2ognp"]
 [ext_resource type="Texture2D" uid="uid://vrkde6c7gunk" path="res://assets/images/sprites/walking_sprite-Sheet.png" id="1_xbwoc"]
 [ext_resource type="Script" uid="uid://7j4rqdm485bs" path="res://scripts/npcScript.gd" id="2_2ognp"]
 [ext_resource type="Resource" uid="uid://bhureavhulx5s" path="res://scenes/dialogue/npc_4_dialogue.tres" id="3_pg65c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pg65c"]
+atlas = ExtResource("1_2ognp")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lqbo"]
+atlas = ExtResource("1_2ognp")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bi0px"]
+atlas = ExtResource("1_2ognp")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvw02"]
+atlas = ExtResource("1_2ognp")
+region = Rect2(1620, 0, 540, 540)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_22yht"]
 atlas = ExtResource("1_xbwoc")
@@ -24,6 +41,23 @@ region = Rect2(1620, 0, 540, 540)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_pg65c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6lqbo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bi0px")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvw02")
+}],
+"loop": 1,
+"name": &"waking_away",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_22yht")
 }, {
 "duration": 1.0,
@@ -36,7 +70,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_alqh6")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walking",
 "speed": 5.0
 }]
 
@@ -44,9 +78,8 @@ animations = [{
 
 [node name="npc4" type="AnimatedSprite3D" unique_id=1461166397]
 sprite_frames = SubResource("SpriteFrames_qb64j")
-autoplay = "default"
-frame = 1
-frame_progress = 0.9915281
+animation = &"waking_away"
+autoplay = "walking"
 script = ExtResource("2_2ognp")
 dialogue_data = ExtResource("3_pg65c")
 

@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://dhcpsi3tkbjxk" path="res://scenes/dialogue/npc_2_dialogue.tres" id="7_5pusj"]
 [ext_resource type="Script" uid="uid://ct8me34srdxej" path="res://scripts/npc_manager.gd" id="7_66fl8"]
 [ext_resource type="Resource" uid="uid://cxmaeoiv36yrp" path="res://scenes/dialogue/npc_5_dialogue.tres" id="8_76f3c"]
+[ext_resource type="Texture2D" uid="uid://4ai33f2pxt33" path="res://assets/images/sprites/walking_away_spritesheet.png" id="8_pqqfb"]
 [ext_resource type="AudioStream" uid="uid://cti01n1iqp0qi" path="res://assets/audio/Knocking.wav" id="10_yg7un"]
 [ext_resource type="AudioStream" uid="uid://datqqqgcd7ka4" path="res://assets/audio/doorClosed.wav" id="11_0lucv"]
 [ext_resource type="Resource" uid="uid://chmu4kuwxtsfh" path="res://scenes/dialogue/npc_3_dialogue.tres" id="11_s7och"]
@@ -38,6 +39,22 @@ region = Rect2(1080, 0, 540, 540)
 atlas = ExtResource("4_66fl8")
 region = Rect2(1620, 0, 540, 540)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0e3y"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypqbq"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbm7p"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87cr8"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1620, 0, 540, 540)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_2h45r"]
 animations = [{
 "frames": [{
@@ -54,7 +71,24 @@ animations = [{
 "texture": SubResource("AtlasTexture_ktlip")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0e3y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypqbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbm7p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87cr8")
+}],
+"loop": 1,
+"name": &"walking_away",
 "speed": 5.0
 }]
 
@@ -76,6 +110,22 @@ region = Rect2(1080, 0, 540, 540)
 atlas = ExtResource("4_66fl8")
 region = Rect2(1620, 0, 540, 540)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1c0p6"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nil5"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gcrri"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p666n"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1620, 0, 540, 540)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_s7och"]
 animations = [{
 "frames": [{
@@ -92,7 +142,24 @@ animations = [{
 "texture": SubResource("AtlasTexture_1emsb")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1c0p6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0nil5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gcrri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p666n")
+}],
+"loop": 1,
+"name": &"walking_away",
 "speed": 5.0
 }]
 
@@ -114,6 +181,22 @@ region = Rect2(1080, 0, 540, 540)
 atlas = ExtResource("4_66fl8")
 region = Rect2(1620, 0, 540, 540)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_beiaf"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2omg"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_deteq"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0hda"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1620, 0, 540, 540)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_22yht"]
 animations = [{
 "frames": [{
@@ -130,7 +213,24 @@ animations = [{
 "texture": SubResource("AtlasTexture_pqqfb")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_beiaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2omg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_deteq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0hda")
+}],
+"loop": 1,
+"name": &"walking_away",
 "speed": 5.0
 }]
 
@@ -152,6 +252,22 @@ region = Rect2(1080, 0, 540, 540)
 atlas = ExtResource("4_66fl8")
 region = Rect2(1620, 0, 540, 540)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk531"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axgk3"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwjpj"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e33pb"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1620, 0, 540, 540)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_qb64j"]
 animations = [{
 "frames": [{
@@ -168,7 +284,24 @@ animations = [{
 "texture": SubResource("AtlasTexture_alqh6")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dk531")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axgk3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwjpj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e33pb")
+}],
+"loop": 1,
+"name": &"walking_away",
 "speed": 5.0
 }]
 
@@ -192,6 +325,22 @@ region = Rect2(1080, 0, 540, 540)
 atlas = ExtResource("4_66fl8")
 region = Rect2(1620, 0, 540, 540)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kkd4"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ardyt"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sisp"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrn8p"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1620, 0, 540, 540)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_x3qjl"]
 animations = [{
 "frames": [{
@@ -208,7 +357,24 @@ animations = [{
 "texture": SubResource("AtlasTexture_fugua")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8kkd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ardyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sisp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mrn8p")
+}],
+"loop": 1,
+"name": &"walking_away",
 "speed": 5.0
 }]
 
@@ -230,6 +396,22 @@ region = Rect2(1080, 0, 540, 540)
 atlas = ExtResource("4_66fl8")
 region = Rect2(1620, 0, 540, 540)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_2kixj"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rv8y"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_to41r"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unef5"]
+atlas = ExtResource("8_pqqfb")
+region = Rect2(1620, 0, 540, 540)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_e0e3y"]
 animations = [{
 "frames": [{
@@ -246,7 +428,24 @@ animations = [{
 "texture": SubResource("AtlasTexture_cpxs4")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2kixj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rv8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_to41r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unef5")
+}],
+"loop": 1,
+"name": &"walking_away",
 "speed": 5.0
 }]
 
@@ -310,8 +509,8 @@ player = NodePath("../PlayerController")
 [node name="npc1" type="AnimatedSprite3D" parent="NPC\'s" unique_id=1461166397 node_paths=PackedStringArray("player")]
 transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0.17, -6.18)
 sprite_frames = SubResource("SpriteFrames_2h45r")
-autoplay = "default"
-frame_progress = 0.9988753
+animation = &"walking_away"
+autoplay = "walking"
 script = ExtResource("3_cvkkd")
 player = NodePath("../../PlayerController")
 dialogue_data = ExtResource("4_22nl4")
@@ -326,9 +525,8 @@ shape = SubResource("BoxShape3D_yg7un")
 [node name="npc2" type="AnimatedSprite3D" parent="NPC\'s" unique_id=1736347784 node_paths=PackedStringArray("player")]
 transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0.17, -6.18)
 sprite_frames = SubResource("SpriteFrames_s7och")
-autoplay = "default"
-frame = 2
-frame_progress = 0.56300795
+animation = &"walking_away"
+autoplay = "walking"
 script = ExtResource("3_cvkkd")
 player = NodePath("../../PlayerController")
 dialogue_data = ExtResource("7_5pusj")
@@ -343,9 +541,8 @@ shape = SubResource("BoxShape3D_maba5")
 [node name="npc3" type="AnimatedSprite3D" parent="NPC\'s" unique_id=690632303 node_paths=PackedStringArray("player")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.17, -6.18)
 sprite_frames = SubResource("SpriteFrames_22yht")
-autoplay = "default"
-frame = 1
-frame_progress = 0.9915281
+animation = &"walking_away"
+autoplay = "walking"
 script = ExtResource("3_cvkkd")
 player = NodePath("../../PlayerController")
 dialogue_data = ExtResource("11_s7och")
@@ -360,9 +557,8 @@ shape = SubResource("BoxShape3D_cvvtq")
 [node name="npc4" type="AnimatedSprite3D" parent="NPC\'s" unique_id=112400671 node_paths=PackedStringArray("player")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.17, -6.18)
 sprite_frames = SubResource("SpriteFrames_qb64j")
-autoplay = "default"
-frame = 1
-frame_progress = 0.9915281
+animation = &"walking_away"
+autoplay = "walking"
 script = ExtResource("3_cvkkd")
 player = NodePath("../../PlayerController")
 dialogue_data = ExtResource("12_maba5")
@@ -377,7 +573,8 @@ shape = SubResource("BoxShape3D_eb2t4")
 [node name="npc5" type="AnimatedSprite3D" parent="NPC\'s" unique_id=271933357 node_paths=PackedStringArray("player")]
 transform = Transform3D(0.099999964, 0, 0, 0, 0.099999964, 0, 0, 0, 1, 0, 0.17, -6.18)
 sprite_frames = SubResource("SpriteFrames_s7och")
-autoplay = "default"
+animation = &"walking"
+autoplay = "walking"
 script = ExtResource("3_cvkkd")
 player = NodePath("../../PlayerController")
 dialogue_data = ExtResource("8_76f3c")
@@ -392,9 +589,8 @@ shape = SubResource("BoxShape3D_iaw1p")
 [node name="npc6" type="AnimatedSprite3D" parent="NPC\'s" unique_id=1245777810 node_paths=PackedStringArray("player")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.17, -6.18)
 sprite_frames = SubResource("SpriteFrames_x3qjl")
-autoplay = "default"
-frame = 1
-frame_progress = 0.9915281
+animation = &"walking_away"
+autoplay = "walking"
 script = ExtResource("3_cvkkd")
 player = NodePath("../../PlayerController")
 dialogue_data = ExtResource("14_iaw1p")
@@ -409,9 +605,8 @@ shape = SubResource("BoxShape3D_5rtrj")
 [node name="npc7" type="AnimatedSprite3D" parent="NPC\'s" unique_id=124238554 node_paths=PackedStringArray("player")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.17, -6.18)
 sprite_frames = SubResource("SpriteFrames_e0e3y")
-autoplay = "default"
-frame = 1
-frame_progress = 0.9915281
+animation = &"walking_away"
+autoplay = "walking"
 script = ExtResource("3_cvkkd")
 player = NodePath("../../PlayerController")
 dialogue_data = ExtResource("15_j7sld")

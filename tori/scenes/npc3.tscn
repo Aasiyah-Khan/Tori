@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bj3s21ry6a065"]
 
 [ext_resource type="Texture2D" uid="uid://vrkde6c7gunk" path="res://assets/images/sprites/walking_sprite-Sheet.png" id="1_184tl"]
+[ext_resource type="Texture2D" uid="uid://4ai33f2pxt33" path="res://assets/images/sprites/walking_away_spritesheet.png" id="2_7h8xb"]
 [ext_resource type="Script" uid="uid://7j4rqdm485bs" path="res://scripts/npcScript.gd" id="2_rjfh7"]
 [ext_resource type="Resource" uid="uid://chmu4kuwxtsfh" path="res://scenes/dialogue/npc_3_dialogue.tres" id="3_7h8xb"]
 
@@ -20,6 +21,22 @@ region = Rect2(1080, 0, 540, 540)
 atlas = ExtResource("1_184tl")
 region = Rect2(1620, 0, 540, 540)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgppf"]
+atlas = ExtResource("2_7h8xb")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pt4n"]
+atlas = ExtResource("2_7h8xb")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtufi"]
+atlas = ExtResource("2_7h8xb")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u203i"]
+atlas = ExtResource("2_7h8xb")
+region = Rect2(1620, 0, 540, 540)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_22yht"]
 animations = [{
 "frames": [{
@@ -36,7 +53,24 @@ animations = [{
 "texture": SubResource("AtlasTexture_pqqfb")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgppf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pt4n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtufi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u203i")
+}],
+"loop": 1,
+"name": &"walking_away",
 "speed": 5.0
 }]
 
@@ -44,9 +78,8 @@ animations = [{
 
 [node name="npc3" type="AnimatedSprite3D" unique_id=1461166397]
 sprite_frames = SubResource("SpriteFrames_22yht")
-autoplay = "default"
-frame = 1
-frame_progress = 0.9915281
+animation = &"walking_away"
+autoplay = "walking"
 script = ExtResource("2_rjfh7")
 dialogue_data = ExtResource("3_7h8xb")
 

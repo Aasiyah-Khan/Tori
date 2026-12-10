@@ -10,4 +10,5 @@ redDialogue = Array[String](["You - Yes, I think it'd be best if my advisor hand
 greenChoiceText = "Handle finances yourself"
 redChoiceText = "Let the advisor do it"
 advisorAppearsAtLine = 5
+NPCPortrait = 4
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

@@ -17,6 +17,8 @@
 [ext_resource type="FontFile" uid="uid://ce1iq1jschyq3" path="res://assets/fonts/Bungee-Regular.ttf" id="11_qbc2s"]
 [ext_resource type="Texture2D" uid="uid://buc7y6h87di47" path="res://assets/images/sprites/advisor_border.png" id="11_sxg8s"]
 [ext_resource type="Texture2D" uid="uid://brqm1e8gjp2ci" path="res://assets/images/sprites/seer_border.png" id="13_yufoy"]
+[ext_resource type="Texture2D" uid="uid://3ed0pjs64xhd" path="res://assets/images/sprites/diplomat_npc.png" id="14_n6cyw"]
+[ext_resource type="Texture2D" uid="uid://c52233xd3epow" path="res://assets/images/sprites/diplomat_border.png" id="15_wgp6g"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2h45r"]
 font = ExtResource("2_ni401")
@@ -504,6 +506,94 @@ _data = {
 &"pop_up": SubResource("Animation_n6cyw")
 }
 
+[sub_resource type="Animation" id="Animation_wgp6g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../NPC Images/NPC5:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(859, 165)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC5:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2i6ea"]
+resource_name = "pop_down"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../NPC Images/NPC5:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(859, 165), Vector2(859, 655)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC5:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_uiwwh"]
+resource_name = "pop_up"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../NPC Images/NPC5:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../NPC Images/NPC5:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(859, 655), Vector2(859, 165)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y5p1q"]
+_data = {
+&"RESET": SubResource("Animation_wgp6g"),
+&"pop_down": SubResource("Animation_2i6ea"),
+&"pop_up": SubResource("Animation_uiwwh")
+}
+
 [sub_resource type="Animation" id="Animation_jcw1y"]
 length = 0.001
 tracks/0/type = "value"
@@ -595,6 +685,182 @@ _data = {
 [node name="DialogueManager" type="CanvasLayer" unique_id=903628950]
 script = ExtResource("1_jbixp")
 
+[node name="Transition Scene" type="Control" parent="." unique_id=661753926]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Transition Scene" unique_id=782220174]
+z_index = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="WeekText" type="Control" parent="." unique_id=2076339190]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 845.0
+offset_top = 162.0
+offset_right = 885.0
+offset_bottom = 202.0
+
+[node name="Week1" type="Label" parent="WeekText" unique_id=1741773523]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Week2" type="Label" parent="WeekText" unique_id=1012145045]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Week3" type="Label" parent="WeekText" unique_id=1654507924]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Week4" type="Label" parent="WeekText" unique_id=561185845]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Week5" type="Label" parent="WeekText" unique_id=302501792]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Week6" type="Label" parent="WeekText" unique_id=371222285]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Week7" type="Label" parent="WeekText" unique_id=583912023]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Week8" type="Label" parent="WeekText" unique_id=1681161919]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Week9" type="Label" parent="WeekText" unique_id=1584300489]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Comment" type="Label" parent="WeekText" unique_id=1644269717]
+layout_mode = 0
+offset_left = -407.0
+offset_right = -75.0
+offset_bottom = 23.0
+text = "You feel like your village is getting stronger"
+
+[node name="RememberText" type="Control" parent="." unique_id=1822841631]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VillagerRemember" type="Label" parent="RememberText" unique_id=636855129]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="LieutenantRemember" type="Label" parent="RememberText" unique_id=1575358544]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SocialRemember" type="Label" parent="RememberText" unique_id=1280533213]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SeerRemember" type="Label" parent="RememberText" unique_id=830717547]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="WealthyRemember" type="Label" parent="RememberText" unique_id=999627590]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="AdvisorRemember" type="Label" parent="RememberText" unique_id=475105222]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="VillagerApproves" type="Label" parent="RememberText" unique_id=1082492550]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="LieutenantRespects" type="Label" parent="RememberText" unique_id=1346539509]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SocialLikes" type="Label" parent="RememberText" unique_id=1984125118]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SeerAppreciates" type="Label" parent="RememberText" unique_id=1795994073]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="DiplomatHappy" type="Label" parent="RememberText" unique_id=1187494873]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="AdvisorApproves" type="Label" parent="RememberText" unique_id=2092176270]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="VillagerDisapprove" type="Label" parent="RememberText" unique_id=315132076]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="LieutenantDRespect" type="Label" parent="RememberText" unique_id=1091180303]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SocialDislikes" type="Label" parent="RememberText" unique_id=1878556187]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SeerUpset" type="Label" parent="RememberText" unique_id=1682623214]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="DiplomatAngry" type="Label" parent="RememberText" unique_id=1727314533]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="AdvisorDisagrees" type="Label" parent="RememberText" unique_id=1341735132]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="DialogueBox" type="Control" parent="." unique_id=1998505643]
 z_index = 2
 custom_minimum_size = Vector2(0, 200)
@@ -658,6 +924,7 @@ grow_vertical = 2
 color = Color(18.892157, 18.892157, 18.892157, 1)
 
 [node name="DialogueText" type="Label" parent="DialogueBox" unique_id=662025322]
+z_index = 3
 layout_mode = 0
 offset_left = 2.0
 offset_right = 1151.0
@@ -785,6 +1052,25 @@ offset_bottom = 1443.0
 scale = Vector2(0.245, 0.225)
 texture = ExtResource("13_yufoy")
 
+[node name="NPC5" type="TextureRect" parent="NPC Images" unique_id=1831717882]
+z_index = 1
+layout_mode = 0
+offset_left = 859.0
+offset_top = 165.0
+offset_right = 2138.997
+offset_bottom = 1445.0
+scale = Vector2(0.22530001, 0.22530001)
+texture = ExtResource("14_n6cyw")
+
+[node name="NPC5Border" type="TextureRect" parent="NPC Images" unique_id=1781434330]
+layout_mode = 0
+offset_left = 845.0
+offset_top = 162.0
+offset_right = 2124.997
+offset_bottom = 1442.0
+scale = Vector2(0.245, 0.225)
+texture = ExtResource("15_wgp6g")
+
 [node name="AdvisorNPC" type="TextureRect" parent="NPC Images" unique_id=101850387]
 z_index = 1
 layout_mode = 0
@@ -811,7 +1097,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="GreenText" type="Label" parent="ChoiceText" unique_id=1245728501]
-z_index = 2
+z_index = 3
 layout_mode = 0
 offset_left = 11.0
 offset_top = 553.0
@@ -823,7 +1109,7 @@ theme_override_font_sizes/font_size = 24
 text = "Green Text"
 
 [node name="RedText" type="Label" parent="ChoiceText" unique_id=1783450205]
-z_index = 2
+z_index = 3
 layout_mode = 0
 offset_left = 12.0
 offset_top = 605.0
@@ -851,6 +1137,10 @@ libraries/ = SubResource("AnimationLibrary_m3v6d")
 [node name="NPC4_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1297030480]
 root_node = NodePath("../NPC3_AnimationPlayer")
 libraries/ = SubResource("AnimationLibrary_wgp6g")
+
+[node name="NPC5_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1284399597]
+root_node = NodePath("../NPC4_AnimationPlayer")
+libraries/ = SubResource("AnimationLibrary_y5p1q")
 
 [node name="AdvisorNPC_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1615757351]
 libraries/ = SubResource("AnimationLibrary_t6t0s")

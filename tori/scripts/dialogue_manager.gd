@@ -26,6 +26,7 @@ signal dialogue_finished #THIS WILL BE SENT TO THE FUNCTION IN npcScript
 @onready var npc_2_border: TextureRect = $"NPC Images/NPC2Border"
 @onready var npc_3_border: TextureRect = $"NPC Images/NPC3Border"
 @onready var npc_4_border: TextureRect = $"NPC Images/NPC4Border"
+@onready var npc_5_border: TextureRect = $"NPC Images/NPC5Border"
 @onready var advisor_border: TextureRect = $"NPC Images/AdvisorBorder"
 
 #NPC Border Bools
@@ -68,6 +69,7 @@ var isBranchDialogue: bool = false #checks whether the player is currently readi
 @onready var npc_2: TextureRect = $"NPC Images/NPC2"
 @onready var npc_3: TextureRect = $"NPC Images/NPC3"
 @onready var npc_4: TextureRect = $"NPC Images/NPC4"
+@onready var npc_5: TextureRect = $"NPC Images/NPC5"
 @onready var advisor_npc: TextureRect = $"NPC Images/AdvisorNPC"
 
 #Animation Players
@@ -75,6 +77,7 @@ var isBranchDialogue: bool = false #checks whether the player is currently readi
 @onready var npc_2_animation_player: AnimationPlayer = $NPC2_AnimationPlayer
 @onready var npc_3_animation_player: AnimationPlayer = $NPC3_AnimationPlayer
 @onready var npc_4_animation_player: AnimationPlayer = $NPC4_AnimationPlayer
+@onready var npc_5_animation_player: AnimationPlayer = $NPC5_AnimationPlayer
 @onready var advisor_npc_animation_player: AnimationPlayer = $AdvisorNPC_AnimationPlayer
 
 #Current NPC Portrait
@@ -101,6 +104,7 @@ func _ready() -> void:
 	npc_2.hide()
 	npc_3.hide()
 	npc_4.hide()
+	npc_5.hide()
 	advisor_npc.hide()
 	
 	green_text.hide()
@@ -115,6 +119,7 @@ func _ready() -> void:
 	npc_2_border.hide()
 	npc_3_border.hide()
 	npc_4_border.hide()
+	npc_5_border.hide()
 	advisor_border.hide()
 	
 	#Connect button signals
@@ -153,6 +158,7 @@ func startDialogue(data: DialogueData):
 	npc_2.hide()
 	npc_3.hide()
 	npc_4.hide()
+	npc_5.hide()
 	advisor_npc.hide()
 	
 	#Reset Advisor
@@ -163,6 +169,7 @@ func startDialogue(data: DialogueData):
 	npc2_border_is_active = false
 	npc3_border_is_active = false
 	npc4_border_is_active = false
+	npc5_border_is_active = false
 	advisor_border_is_active = false
 	
 	#Hide Player/NPC Borders AGAIN
@@ -174,6 +181,7 @@ func startDialogue(data: DialogueData):
 	npc_2_border.hide()
 	npc_3_border.hide()
 	npc_4_border.hide()
+	npc_5_border.hide()
 	advisor_border.hide()
 	
 	#Select which NPC portrait to use
@@ -197,6 +205,8 @@ func startDialogue(data: DialogueData):
 				npc3_border_is_active = true
 			3:
 				npc4_border_is_active = true
+			4:
+				npc5_border_is_active = true
 	
 	#Show Advisor immediately if enabled
 	if currentDialogueData.useAdvisorPortrait == true:
@@ -291,6 +301,7 @@ func advanceDialogue():
 			npc_2_border.hide()
 			npc_3_border.hide()
 			npc_4_border.hide()
+			npc_5_border.hide()
 			advisor_border.hide()
 			
 			#NPC Portrait Pop Down Animations
@@ -312,6 +323,7 @@ func advanceDialogue():
 			npc_2.hide()
 			npc_3.hide()
 			npc_4.hide()
+			npc_5.hide()
 			advisor_npc.hide()
 			
 			
@@ -442,6 +454,10 @@ func select_npc_portrait():
 		3:
 			current_npc_portrait = npc_4
 			current_npc_animation_player = npc_4_animation_player
+		
+		4: 
+			current_npc_portrait = npc_5
+			current_npc_animation_player = npc_5_animation_player
 
 
 #Checks who's currently talking
@@ -455,6 +471,7 @@ func check_speaker():
 	npc_2_border.hide()
 	npc_3_border.hide()
 	npc_4_border.hide()
+	npc_5_border.hide()
 	advisor_border.hide()
 	
 	#Check if the player is talking (begin_with is a string function that checks what the string can start with and acts like a bool)
@@ -507,6 +524,14 @@ func check_speaker():
 		else:
 			npc_4_border.hide()
 	
+	#Diplomat Border
+	elif dialogueLines[currentLineIndex].begins_with("Wealthy"):
+		if npc5_border_is_active == true:
+			npc_5_border.show()
+	
+		else:
+			npc_5_border.hide()
+	
 	#Advisor Border
 	elif dialogueLines[currentLineIndex].begins_with("Advisor"):
 		if advisor_border_is_active == true:
@@ -514,10 +539,3 @@ func check_speaker():
 		
 		else:
 			advisor_border.hide()
-	
-	#Wealthy Citizen Border
-	#elif dialogueLines[currentLineIndex].begins_with("Wealthy"):
-		#npc_1_border.show()
-	
-	#else:
-		#npc_1_border.hide()
