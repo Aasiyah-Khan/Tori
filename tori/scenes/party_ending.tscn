@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://csxqja4lu8iao"]
+
+[ext_resource type="Texture2D" uid="uid://ba1yhmj5du5dn" path="res://assets/images/sprites/partyending_frame1.png" id="1_7gyc7"]
+[ext_resource type="Texture2D" uid="uid://5uku1eci341i" path="res://assets/images/sprites/partyending_frame2.png" id="2_j65m6"]
+[ext_resource type="Texture2D" uid="uid://c5e1qqtaf3phh" path="res://assets/images/sprites/partyending_frame3.png" id="3_byb53"]
+
+[node name="PartyEnding" type="Node2D" unique_id=816472488]
+
+[node name="Images" type="CanvasLayer" parent="." unique_id=1044431407]
+
+[node name="Frame1" type="TextureRect" parent="Images" unique_id=35610725]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7gyc7")
+metadata/_edit_use_anchors_ = true
+
+[node name="Frame2" type="TextureRect" parent="Images" unique_id=1733005359]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_j65m6")
+metadata/_edit_use_anchors_ = true
+
+[node name="Frame3" type="TextureRect" parent="Images" unique_id=858386650]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_byb53")
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueManager8" type="CanvasLayer" parent="." unique_id=399240189]

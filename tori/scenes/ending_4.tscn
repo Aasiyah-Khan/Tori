@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://sfce18cxxxgc"]
+
+[ext_resource type="Texture2D" uid="uid://ciq8ar7hyr3a0" path="res://assets/images/sprites/ending4_frame1.png" id="1_yw6xs"]
+[ext_resource type="Texture2D" uid="uid://bq311xyhvo4ef" path="res://assets/images/sprites/ending4_frame2.png" id="2_6iw5j"]
+[ext_resource type="Texture2D" uid="uid://bm2v43xqh3kle" path="res://assets/images/sprites/ending4_frame3.png" id="3_6mq2h"]
+[ext_resource type="Texture2D" uid="uid://bxyej5t8a3a6a" path="res://assets/images/sprites/ending4_frame4.png" id="4_to1ht"]
+[ext_resource type="Texture2D" uid="uid://bar43enmd0yt5" path="res://assets/images/sprites/ending4_frame5.png" id="5_heyoa"]
+
+[node name="Ending4" type="Node2D" unique_id=690190813]
+
+[node name="Images" type="CanvasLayer" parent="." unique_id=1658025459]
+
+[node name="Frame1" type="TextureRect" parent="Images" unique_id=1387777314]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_yw6xs")
+metadata/_edit_use_anchors_ = true
+
+[node name="Frame2" type="TextureRect" parent="Images" unique_id=625854879]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6iw5j")
+metadata/_edit_use_anchors_ = true
+
+[node name="Frame3" type="TextureRect" parent="Images" unique_id=1235384102]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_6mq2h")
+metadata/_edit_use_anchors_ = true
+
+[node name="Frame4" type="TextureRect" parent="Images" unique_id=601035451]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_to1ht")
+metadata/_edit_use_anchors_ = true
+
+[node name="Frame5" type="TextureRect" parent="Images" unique_id=276223896]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_heyoa")
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueManager6" type="CanvasLayer" parent="." unique_id=1613062159]

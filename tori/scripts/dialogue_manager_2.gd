@@ -19,11 +19,21 @@ extends CanvasLayer
 #Tori Label
 @onready var tori: Label = $TORI
 
+#Audio for Knocking
+@onready var door_knock: AudioStreamPlayer2D = $"../DoorKnock"
+
 #Dialogue Array
 var dialogueLines: Array[String] = [
-	"Hello there!",
-	"Welcome to our prototype!",
-	"We are currently still in development but we hope you enjoy!"
+	"Seemingly in the middle of the desert lies the Tori tribe...",
+	"A series of interconnected villages situated around the Great Oasis.",
+	"The Tori live simple lives, their resilience inspired by the great snails that their society is built upon.",
+	"For them, the snails are a matter of transportation, protection, and good fortune.",
+	"The head chief of the Tori tribe was chosen by the snails to lead, and in turn, he has chosen a select few to lead each village.",
+	"You find it an honor to be one of the chosen, and strive for the good of your people.",
+	"...",
+	"Your first guest has arrived...",
+	"Be wise with your decisions.",
+	"Lead your village."
 ]
 
 #Current Dialogue Line
@@ -47,6 +57,9 @@ func _ready() -> void:
 	#Automatically Start Dialogue
 	startDialogue()
 
+func _process(delta: float) -> void:
+	if currentLineIndex == 6 and not door_knock.playing:
+		door_knock.play()
 
 func startDialogue():
 	dialogueBox.show()

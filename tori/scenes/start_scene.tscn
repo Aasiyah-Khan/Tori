@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://x8cc8xwt0wft" path="res://assets/fonts/PhantomGuardiansCoolGamingBold-q2Rlx.otf" id="2_sg87u"]
 [ext_resource type="AudioStream" uid="uid://bihvw0iwjqfyf" path="res://assets/audio/clickAudio.wav" id="3_0kdh5"]
 [ext_resource type="Script" uid="uid://cy24ev2qh3ekl" path="res://scripts/start_button.gd" id="3_sg87u"]
+[ext_resource type="AudioStream" uid="uid://cti01n1iqp0qi" path="res://assets/audio/Knocking.wav" id="6_sg87u"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sg87u"]
 font = ExtResource("2_sg87u")
@@ -55,6 +56,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(0.9864964, 0.4844172, 5.7756904e-07, 1)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.001),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_0kdh5"]
 resource_name = "fade_in"
@@ -70,6 +83,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(0.9882353, 0.4862745, 0, 0), Color(0.9882353, 0.4862745, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.0333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_sg87u"]
@@ -114,11 +139,12 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="DialogueText" type="Label" parent="DialogueManager2/DialogueBox" unique_id=1573956279]
-layout_mode = 0
+layout_mode = 1
 offset_right = 1157.0
 offset_bottom = 106.0
 text = "This is the dialogue text!"
 label_settings = SubResource("LabelSettings_sg87u")
+horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="StartButton" type="Button" parent="DialogueManager2" unique_id=1078620928]
@@ -126,12 +152,12 @@ z_index = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -100.0
-offset_top = 353.0
-offset_right = 135.0
-offset_bottom = 459.0
+offset_left = -121.00006
+offset_top = 348.0
+offset_right = 114.0
+offset_bottom = 463.0
 grow_horizontal = 2
-scale = Vector2(0.6934446, 0.53825307)
+scale = Vector2(0.98618203, 0.7654764)
 theme_override_fonts/font = ExtResource("2_sg87u")
 theme_override_font_sizes/font_size = 80
 theme_override_styles/normal = SubResource("StyleBoxFlat_sg87u")
@@ -141,14 +167,15 @@ text = "Start"
 script = ExtResource("3_sg87u")
 
 [node name="TORI" type="Label" parent="DialogueManager2" unique_id=825556283]
-offset_left = 403.0
-offset_top = 139.0
-offset_right = 753.0
-offset_bottom = 365.0
+offset_left = 305.0
+offset_top = -18.0
+offset_right = 809.0
+offset_bottom = 367.0
 theme_override_colors/font_color = Color(0.9864964, 0.4844172, 5.7756904e-07, 1)
 theme_override_fonts/font = ExtResource("2_sg87u")
-theme_override_font_sizes/font_size = 192
+theme_override_font_sizes/font_size = 328
 text = "TORI"
+horizontal_alignment = 1
 
 [node name="TuffMusic" type="AudioStreamPlayer2D" parent="." unique_id=235998355]
 stream = ExtResource("2_i331m")
@@ -159,8 +186,13 @@ stream = ExtResource("3_0kdh5")
 volume_db = -4.0
 pitch_scale = 0.45
 
+[node name="DoorKnock" type="AudioStreamPlayer2D" parent="." unique_id=1228097522]
+stream = ExtResource("6_sg87u")
+volume_db = -2.0
+pitch_scale = 0.67
+
 [node name="Timer" type="Timer" parent="." unique_id=848558910]
-wait_time = 0.1
+wait_time = 0.045
 
 [node name="ToriAnimation" type="AnimationPlayer" parent="." unique_id=97249651]
 root_node = NodePath("../DialogueManager2/StartButton")

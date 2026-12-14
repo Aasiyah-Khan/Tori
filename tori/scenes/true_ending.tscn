@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bm6brsanpklr3"]
+
+[ext_resource type="Texture2D" uid="uid://c1fgfy436vxig" path="res://assets/images/sprites/trueending_frame1.png" id="1_fothc"]
+[ext_resource type="Texture2D" uid="uid://17k6jl74x2r3" path="res://assets/images/sprites/trueending_frame2.png" id="2_t6tfx"]
+[ext_resource type="Texture2D" uid="uid://b4m5tv4jcjmja" path="res://assets/images/sprites/trueending_frame3.png" id="3_fothc"]
+
+[node name="TrueEnding" type="Node2D" unique_id=1372874220]
+
+[node name="Images" type="CanvasLayer" parent="." unique_id=2144599320]
+
+[node name="Frame1" type="TextureRect" parent="Images" unique_id=106644990]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_fothc")
+metadata/_edit_use_anchors_ = true
+
+[node name="Frame2" type="TextureRect" parent="Images" unique_id=1862680658]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_t6tfx")
+metadata/_edit_use_anchors_ = true
+
+[node name="Frame3" type="TextureRect" parent="Images" unique_id=1182417386]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_fothc")
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueManager9" type="CanvasLayer" parent="." unique_id=510271794]

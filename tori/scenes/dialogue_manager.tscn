@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cp7v1h4k4mxtb" path="res://scripts/dialogue_buttons.gd" id="2_61474"]
 [ext_resource type="FontFile" uid="uid://x8cc8xwt0wft" path="res://assets/fonts/PhantomGuardiansCoolGamingBold-q2Rlx.otf" id="2_ni401"]
 [ext_resource type="Texture2D" uid="uid://dglugasrmy7ee" path="res://assets/images/sprites/green_button_sheet.png" id="3_ercc2"]
+[ext_resource type="Texture2D" uid="uid://crm7hqi3n6p47" path="res://assets/images/sprites/walking_away_white.png" id="3_wgp6g"]
 [ext_resource type="Texture2D" uid="uid://eg3ognfgqflw" path="res://assets/images/sprites/red_button_sheet.png" id="4_pfpkg"]
 [ext_resource type="Texture2D" uid="uid://cf1u5h8b7fim2" path="res://assets/images/sprites/old_villager_npc.png" id="5_ercc2"]
 [ext_resource type="Texture2D" uid="uid://cugxuqn5btpd6" path="res://assets/images/sprites/lieutenant_npc.png" id="6_ercc2"]
@@ -20,9 +21,50 @@
 [ext_resource type="Texture2D" uid="uid://3ed0pjs64xhd" path="res://assets/images/sprites/diplomat_npc.png" id="14_n6cyw"]
 [ext_resource type="Texture2D" uid="uid://c52233xd3epow" path="res://assets/images/sprites/diplomat_border.png" id="15_wgp6g"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgyrp"]
+atlas = ExtResource("3_wgp6g")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8i1dc"]
+atlas = ExtResource("3_wgp6g")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bs0vg"]
+atlas = ExtResource("3_wgp6g")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iudf7"]
+atlas = ExtResource("3_wgp6g")
+region = Rect2(1620, 0, 540, 540)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_slwpf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgyrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8i1dc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bs0vg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iudf7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="LabelSettings" id="LabelSettings_2h45r"]
 font = ExtResource("2_ni401")
 font_size = 32
+font_color = Color(0.75081646, 0.7000257, 0.49680543, 1)
+outline_size = 2
+outline_color = Color(0.23921569, 0.24313726, 0.19607843, 1)
+shadow_size = 2
+shadow_color = Color(0.23921569, 0.24313726, 0.19607843, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t6t0s"]
 atlas = ExtResource("3_ercc2")
@@ -713,153 +755,262 @@ offset_top = 162.0
 offset_right = 885.0
 offset_bottom = 202.0
 
-[node name="Week1" type="Label" parent="WeekText" unique_id=1741773523]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Week2" type="Label" parent="WeekText" unique_id=1012145045]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Week3" type="Label" parent="WeekText" unique_id=1654507924]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Week4" type="Label" parent="WeekText" unique_id=561185845]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Week5" type="Label" parent="WeekText" unique_id=302501792]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Week6" type="Label" parent="WeekText" unique_id=371222285]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Week7" type="Label" parent="WeekText" unique_id=583912023]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Week8" type="Label" parent="WeekText" unique_id=1681161919]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="Week9" type="Label" parent="WeekText" unique_id=1584300489]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="WeekText" type="Label" parent="WeekText" unique_id=1741773523]
+z_index = 4
+layout_mode = 1
+offset_left = -618.0
+offset_top = 8.0
+offset_right = 88.0
+offset_bottom = 159.0
+theme_override_colors/font_color = Color(0.23921569, 0.24313726, 0.19607843, 1)
+theme_override_colors/font_shadow_color = Color(0.7734302, 0.7234914, 0.523496, 1)
+theme_override_colors/font_outline_color = Color(18.892157, 18.892157, 18.892157, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 128
+text = "The Next Week"
 
 [node name="Comment" type="Label" parent="WeekText" unique_id=1644269717]
+z_index = 4
 layout_mode = 0
-offset_left = -407.0
-offset_right = -75.0
-offset_bottom = 23.0
+offset_left = -765.0
+offset_top = 159.0
+offset_right = 252.0
+offset_bottom = 235.0
+theme_override_colors/font_color = Color(0.43529412, 0.39607844, 0.23921569, 1)
+theme_override_colors/font_shadow_color = Color(0.1833823, 0.2678881, 0.11089236, 0.84313726)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 64
 text = "You feel like your village is getting stronger"
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="WeekText" unique_id=260080779]
+z_index = 4
+position = Vector2(243, 418)
+scale = Vector2(0.1945476, 0.1945476)
+sprite_frames = SubResource("SpriteFrames_slwpf")
+autoplay = "default"
+
 [node name="RememberText" type="Control" parent="." unique_id=1822841631]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="VillagerRemember" type="Label" parent="RememberText" unique_id=636855129]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 773.0
+offset_top = 10.0
+offset_right = 1145.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Villager will remember that"
 
 [node name="LieutenantRemember" type="Label" parent="RememberText" unique_id=1575358544]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 744.0
+offset_top = 10.0
+offset_right = 1147.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Lieutenant will remember that"
 
 [node name="SocialRemember" type="Label" parent="RememberText" unique_id=1280533213]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 787.0
+offset_top = 10.0
+offset_right = 1159.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Citizen will remember that"
 
 [node name="SeerRemember" type="Label" parent="RememberText" unique_id=830717547]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 807.0
+offset_top = 10.0
+offset_right = 1179.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Seer will remember that"
 
-[node name="WealthyRemember" type="Label" parent="RememberText" unique_id=999627590]
+[node name="DiplomatRemember" type="Label" parent="RememberText" unique_id=999627590]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 761.0
+offset_top = 10.0
+offset_right = 1146.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Diplomat will remember that"
 
 [node name="AdvisorRemember" type="Label" parent="RememberText" unique_id=475105222]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 773.0
+offset_top = 10.0
+offset_right = 1145.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Advisor will remember that"
 
-[node name="VillagerApproves" type="Label" parent="RememberText" unique_id=1082492550]
+[node name="VillagerPleased" type="Label" parent="RememberText" unique_id=1082492550]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 879.0
+offset_top = 10.0
+offset_right = 1299.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Villager is pleased"
 
 [node name="LieutenantRespects" type="Label" parent="RememberText" unique_id=1346539509]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 807.0
+offset_top = 10.0
+offset_right = 1253.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Lieutenant respects that"
 
 [node name="SocialLikes" type="Label" parent="RememberText" unique_id=1984125118]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 897.0
+offset_top = 10.0
+offset_right = 1269.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Citizen liked that"
 
 [node name="SeerAppreciates" type="Label" parent="RememberText" unique_id=1795994073]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 842.0
+offset_top = 10.0
+offset_right = 1214.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Seer appreciates you"
 
 [node name="DiplomatHappy" type="Label" parent="RememberText" unique_id=1187494873]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 881.0
+offset_top = 10.0
+offset_right = 1253.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Diplomat is happy"
 
 [node name="AdvisorApproves" type="Label" parent="RememberText" unique_id=2092176270]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 722.0
+offset_top = 10.0
+offset_right = 1142.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Advisor approves your decision"
 
-[node name="VillagerDisapprove" type="Label" parent="RememberText" unique_id=315132076]
+[node name="VillagerUnsatisfied" type="Label" parent="RememberText" unique_id=315132076]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 838.0
+offset_top = 10.0
+offset_right = 1210.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Villager is unsatisfied"
 
 [node name="LieutenantDRespect" type="Label" parent="RememberText" unique_id=1091180303]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 728.0
+offset_top = 10.0
+offset_right = 1141.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Lieutenant doesn't respect that"
 
 [node name="SocialDislikes" type="Label" parent="RememberText" unique_id=1878556187]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 866.0
+offset_top = 10.0
+offset_right = 1238.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Citizen disliked that"
 
 [node name="SeerUpset" type="Label" parent="RememberText" unique_id=1682623214]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 763.0
+offset_top = 10.0
+offset_right = 1145.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Seer gives you a mean look"
 
 [node name="DiplomatAngry" type="Label" parent="RememberText" unique_id=1727314533]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 888.0
+offset_top = 10.0
+offset_right = 1260.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Diplomat is angry"
 
 [node name="AdvisorDisagrees" type="Label" parent="RememberText" unique_id=1341735132]
+z_index = 4
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 775.0
+offset_top = 10.0
+offset_right = 1147.0
+offset_bottom = 49.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_ni401")
+theme_override_font_sizes/font_size = 32
+text = "The Advisor disagrees with you"
 
 [node name="DialogueBox" type="Control" parent="." unique_id=1998505643]
 z_index = 2
@@ -926,9 +1077,12 @@ color = Color(18.892157, 18.892157, 18.892157, 1)
 [node name="DialogueText" type="Label" parent="DialogueBox" unique_id=662025322]
 z_index = 3
 layout_mode = 0
-offset_left = 2.0
-offset_right = 1151.0
-offset_bottom = 106.0
+offset_left = 7.0
+offset_top = 1.0
+offset_right = 1156.0
+offset_bottom = 107.0
+theme_override_colors/font_shadow_color = Color(0.23921569, 0.24313726, 0.19607843, 1)
+theme_override_colors/font_outline_color = Color(0.23921569, 0.24313726, 0.19607843, 1)
 label_settings = SubResource("LabelSettings_2h45r")
 autowrap_mode = 3
 

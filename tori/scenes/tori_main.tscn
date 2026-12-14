@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://dnkw4ulx148kp"]
 
-[ext_resource type="Texture2D" uid="uid://d1l8augc4kpgx" path="res://assets/images/sprites/floor_texture.png" id="1_1emsb"]
+[ext_resource type="Texture2D" uid="uid://cpsxt7m7jo8e2" path="res://assets/images/sprites/wall_new_texture.png" id="1_pqqfb"]
 [ext_resource type="PackedScene" uid="uid://db4ukj4itk8w4" path="res://scenes/player_controller.tscn" id="1_q8e8a"]
-[ext_resource type="Texture2D" uid="uid://j0pnau6pd8b1" path="res://assets/images/sprites/wall_texture.png" id="2_s7och"]
 [ext_resource type="Script" uid="uid://7j4rqdm485bs" path="res://scripts/npcScript.gd" id="3_cvkkd"]
 [ext_resource type="Texture2D" uid="uid://63fco6b1qfgr" path="res://assets/images/sprites/ceiling_texture.png" id="3_maba5"]
+[ext_resource type="Texture2D" uid="uid://b6g2vh05ndsyb" path="res://assets/images/sprites/floor_carpet.png" id="3_pqqfb"]
 [ext_resource type="Resource" uid="uid://dlqas53w1ykks" path="res://scenes/dialogue/npc_1_dialogue.tres" id="4_22nl4"]
+[ext_resource type="Texture2D" uid="uid://blh14meqih1ey" path="res://assets/images/sprites/door.png" id="4_22yht"]
 [ext_resource type="Texture2D" uid="uid://vrkde6c7gunk" path="res://assets/images/sprites/walking_sprite-Sheet.png" id="4_66fl8"]
 [ext_resource type="PackedScene" uid="uid://d4hr4q3xnis81" path="res://scenes/dialogue_manager.tscn" id="4_cvkkd"]
 [ext_resource type="AudioStream" uid="uid://dapf66fjkcp0" path="res://assets/audio/testMusic.mp3" id="6_g0bdc"]
@@ -20,8 +21,22 @@
 [ext_resource type="Resource" uid="uid://djcv3xory3b25" path="res://scenes/dialogue/npc_6_dialogue.tres" id="14_iaw1p"]
 [ext_resource type="Resource" uid="uid://bj526ipklcwg7" path="res://scenes/dialogue/npc_7_dialogue.tres" id="15_j7sld"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22yht"]
+albedo_texture = ExtResource("1_pqqfb")
+uv1_scale = Vector3(3.055, 1, 1)
+uv1_offset = Vector3(0.215, -0.175, 0)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_awbix"]
-albedo_texture = ExtResource("1_1emsb")
+albedo_texture = ExtResource("3_pqqfb")
+uv1_scale = Vector3(1.555, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2h45r"]
+albedo_texture = ExtResource("4_22yht")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvvtq"]
+albedo_texture = ExtResource("1_pqqfb")
+uv1_scale = Vector3(3.055, 1, 1)
+uv1_offset = Vector3(0.715, -0.175, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6axe0"]
 atlas = ExtResource("4_66fl8")
@@ -471,22 +486,29 @@ spot_angle = 73.39789
 
 [node name="Map" type="Node3D" parent="." unique_id=39683633]
 
-[node name="WallTexture1" type="Sprite3D" parent="Map" unique_id=1146851877]
-transform = Transform3D(-2.3079606e-08, 1.0490733e-08, 4.5302978, -8.669908e-16, 0.23999998, -1.9802562e-07, -0.52799994, -7.152558e-09, -1.9802566e-07, -0.70000005, 0.65, -2.884846)
-texture = ExtResource("2_s7och")
-
-[node name="WallTexture2" type="Sprite3D" parent="Map" unique_id=1909834371]
-transform = Transform3D(-2.3079606e-08, 1.0490733e-08, 4.5302978, -8.669908e-16, 0.23999998, -1.9802562e-07, -0.52799994, -7.152558e-09, -1.9802566e-07, 0.6999999, 0.65, -2.884846)
-texture = ExtResource("2_s7och")
+[node name="Wall2" type="CSGBox3D" parent="Map" unique_id=703427564]
+transform = Transform3D(6.491142e-08, 85.64571, 1.7881393e-07, 1.4849999, -3.7436944e-06, 6.352747e-22, -3.5527137e-15, 3.8146973e-06, -1.4999999, -0.73999995, 0.67575, -3.0249999)
+size = Vector3(1, 0.001, 5.1)
+material = SubResource("StandardMaterial3D_22yht")
 
 [node name="CeilingTexture" type="Sprite3D" parent="Map" unique_id=133125102]
-transform = Transform3D(0, -0.24, 0, -2.3079606e-08, -3.126482e-16, 4.530298, -0.5279999, -7.1525577e-09, -1.9802563e-07, -3.7252903e-08, 1.2499999, -2.884846)
+transform = Transform3D(0, -0.24, 0, -2.3079606e-08, -3.126482e-16, 4.530298, -0.5279999, -7.1525577e-09, -1.9802563e-07, 0, 1.3, -2.885)
 texture = ExtResource("3_maba5")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Map" unique_id=542677890]
-transform = Transform3D(1.5, 0, 0, 0, 85.64573, 0, 0, 0, 1.5, 0, -0.12424999, -2.875)
+[node name="Floor" type="CSGBox3D" parent="Map" unique_id=542677890]
+transform = Transform3D(1.4849999, 0, 0, 0, 85.64573, 0, 0, 0, 1.5, 0, -0.12424999, -2.875)
 size = Vector3(1, 0.001, 4.9)
 material = SubResource("StandardMaterial3D_awbix")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Map" unique_id=747851605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.6, -6.550001)
+size = Vector3(1.6, 1.4, 0.1)
+material = SubResource("StandardMaterial3D_2h45r")
+
+[node name="Wall3" type="CSGBox3D" parent="Map" unique_id=778361721]
+transform = Transform3D(-6.4911426e-08, -85.64571, -2.9802322e-07, 1.4849999, -3.7436944e-06, 2.3075583e-15, 0, -3.8146973e-06, 1.4999999, 0.76, 0.67575, -3.0249999)
+size = Vector3(1, 0.001, 5.1)
+material = SubResource("StandardMaterial3D_cvvtq")
 
 [node name="PlayerController" parent="." unique_id=1549381582 instance=ExtResource("1_q8e8a")]
 transform = Transform3D(0.305, 0, 0, 0, 0.305, 0, 0, 0, 0.305, 0, 0.20000002, 0.3)
@@ -618,14 +640,14 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NPC\'s/npc7/Area3D" unique_id=1702550087]
 shape = SubResource("BoxShape3D_ypqbq")
 
-[node name="testingAudio" type="AudioStreamPlayer3D" parent="." unique_id=356293927]
+[node name="MusicAudio" type="AudioStreamPlayer3D" parent="." unique_id=356293927]
 stream = ExtResource("6_g0bdc")
-volume_db = -40.0
+volume_db = -20.0
 autoplay = true
 
 [node name="knockingAudio" type="AudioStreamPlayer3D" parent="." unique_id=245653695]
 stream = ExtResource("10_yg7un")
-volume_db = -6.0
+volume_db = -2.0
 pitch_scale = 0.67
 
 [node name="doorClosed" type="AudioStreamPlayer3D" parent="." unique_id=267461444]
