@@ -9,4 +9,6 @@ greenDialogue = Array[String](["You- Our army’s defensive capabilities rival o
 redDialogue = Array[String](["You- I am trying to keep myself optimistic. ", "You- I fear that if the other villages were destroyed so easily, what makes us stand a chance?", "Advisor- Then why do you keep trying?", "You- Giving up would be a dishonor to our people.", "You- Even if we go down, I hope that we fought our hardest.", "Advisor- What’s the point of honor if you’re dead?", "Advisor- I’d much rather survive than die in the name of some false sense of honor.", "You- And that’s where we are different."])
 greenChoiceText = "Yes"
 redChoiceText = "No"
+useAdvisorPortrait = true
+useNPCPortrait = false
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

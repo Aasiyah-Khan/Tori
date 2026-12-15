@@ -9,4 +9,6 @@ greenDialogue = Array[String](["You - A party sounds like a great idea.", "You -
 redDialogue = Array[String](["You - Maybe this isn't the time for a party.", "You - We need to stay vigilant.", "Socialite- You are no fun. The people will resent you for this."])
 greenChoiceText = "Agree"
 redChoiceText = "Disagree"
+advisorAppearsAtLine = 2
+NPCPortrait = 3
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

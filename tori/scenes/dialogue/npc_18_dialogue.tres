@@ -5,4 +5,6 @@
 [resource]
 script = ExtResource("1_cj42s")
 openingDialogue = Array[String](["Diplomat- I have grave news regarding the Tori tribe.", "You- What is it?", "Diplomat- Villages have been falling to the Marriac Commune one after another, there is no stopping their army.", "You- And what of our head chief?", "Diplomat- *Shakes his head* He is nowhere to be found.", "Diplomat- The main village is in ruins. ", "Diplomat- Oh Snails, this is terrible what should we do?", "Diplomat- We’re doomed… so doomed…", "Advisor- Calm yourself.", "Advisor- Our leader needs time to think.", "Diplomat- As you wish.", "Diplomat- But remember your place advisor."])
+advisorAppearsAtLine = 8
+NPCPortrait = 5
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

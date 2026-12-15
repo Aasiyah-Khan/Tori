@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://cftauwlc5g7w7"]
+
+[ext_resource type="Texture2D" uid="uid://vrkde6c7gunk" path="res://assets/images/sprites/walking_sprite-Sheet.png" id="1_gqd06"]
+[ext_resource type="Texture2D" uid="uid://4ai33f2pxt33" path="res://assets/images/sprites/walking_away_spritesheet.png" id="2_in3h0"]
+[ext_resource type="Script" uid="uid://7j4rqdm485bs" path="res://scripts/npcScript.gd" id="3_17ryj"]
+[ext_resource type="Resource" uid="uid://dn2tqcfea3iqr" path="res://scenes/dialogue/npc_21_dialogue.tres" id="4_xcsph"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3qjl"]
+atlas = ExtResource("1_gqd06")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rtrj"]
+atlas = ExtResource("1_gqd06")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2utbc"]
+atlas = ExtResource("1_gqd06")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cpxs4"]
+atlas = ExtResource("1_gqd06")
+region = Rect2(1620, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2kixj"]
+atlas = ExtResource("2_in3h0")
+region = Rect2(0, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rv8y"]
+atlas = ExtResource("2_in3h0")
+region = Rect2(540, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_to41r"]
+atlas = ExtResource("2_in3h0")
+region = Rect2(1080, 0, 540, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_unef5"]
+atlas = ExtResource("2_in3h0")
+region = Rect2(1620, 0, 540, 540)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e0e3y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3qjl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rtrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2utbc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cpxs4")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2kixj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rv8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_to41r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_unef5")
+}],
+"loop": 1,
+"name": &"walking_away",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_alqh6"]
+
+[node name="npc21" type="AnimatedSprite3D" unique_id=108244109 node_paths=PackedStringArray("player")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.17, -6.18)
+sprite_frames = SubResource("SpriteFrames_e0e3y")
+animation = &"walking_away"
+autoplay = "walking"
+script = ExtResource("3_17ryj")
+player = NodePath("")
+dialogue_data = ExtResource("4_xcsph")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=858915693]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 6.427575, 0, 0, 0)
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1891072169]
+shape = SubResource("BoxShape3D_alqh6")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

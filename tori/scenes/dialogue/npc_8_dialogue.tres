@@ -9,4 +9,6 @@ greenDialogue = Array[String](["You- I think I'll keep handling the finances.", 
 redDialogue = Array[String](["You- Yes, I think it'd be best if my advisor handled the money from now on.", "You- He's always been better at math.", "You- Speak to him if you have any complaints."])
 greenChoiceText = "Fix the problem yourself"
 redChoiceText = "Let the advisor do it"
+advisorAppearsAtLine = 4
+NPCPortrait = 5
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

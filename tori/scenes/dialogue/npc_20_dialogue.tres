@@ -9,4 +9,6 @@ greenDialogue = Array[String](["You- I fear my advisor is right", "Advisor- Fear
 redDialogue = Array[String](["You- Perhaps we should send scouts to only one side.", "You- Which side is more likely to be invaded from?", "Lieutenant- Most likely the north.", "You- Then send some scouts in that direction, and bolster our defenses in the south just in case.", "Lieutenant- Yes, Sir!"])
 greenChoiceText = "Send scouts on both sides"
 redChoiceText = "Send scouts to one side"
+advisorAppearsAtLine = 4
+NPCPortrait = 2
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

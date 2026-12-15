@@ -9,4 +9,5 @@ greenDialogue = Array[String](["*You address your guards.*", "You- Bring in my a
 redDialogue = Array[String](["You- I will heed your warnings.", "You- But my advisor is also very helpful, despite his flaws.", "You- I think I’ll keep him around", "Seer- Careful not to play into his hands."])
 greenChoiceText = "Confront your advisor"
 redChoiceText = "Keep an eye on your advisor"
+NPCPortrait = 4
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

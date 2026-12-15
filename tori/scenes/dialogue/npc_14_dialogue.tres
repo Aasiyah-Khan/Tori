@@ -10,4 +10,5 @@ redDialogue = Array[String](["You- Apologies, but I don’t think we can afford 
 greenChoiceText = "Send some of your soldiers to the other villages"
 redChoiceText = "Agree with the Advisor"
 advisorAppearsAtLine = 5
+NPCPortrait = 5
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

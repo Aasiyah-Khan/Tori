@@ -10,5 +10,5 @@ redDialogue = Array[String](["You- This threat you speak of… It’s the Marria
 greenChoiceText = "Let the advisor do it"
 redChoiceText = "Make preparations yourself"
 advisorAppearsAtLine = 6
-NPCPortrait = 5
+NPCPortrait = 4
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

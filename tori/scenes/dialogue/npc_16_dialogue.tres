@@ -9,4 +9,6 @@ greenDialogue = Array[String](["You- If defense is what we are best at, then let
 redDialogue = Array[String](["You- My advisor is right; we need to be able to fight back.", "You- Start training the army in offensive formations.", "Lieutenant- As you wish.", "Lieutenant- I’ll make sure to double our training time so that even the new recruits are ready."])
 greenChoiceText = "Work on Defense"
 redChoiceText = "Work on Offense"
+advisorAppearsAtLine = 5
+NPCPortrait = 2
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"
