@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bu6g572py4ikl"]
+
+[ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_vanji"]
+
+[resource]
+script = ExtResource("1_vanji")
+openingDialogue = Array[String](["Advisor- What brings you here, Wise One?", "Seer- I seek an audience with the Chief, not of the silver-tongued courtier.", "You- I understand. Advisor, please leave the room for a minute.", "Advisor- Chief, surely this is an unnecessary—", "You- That’s an order.", "*You wait for the advisor to leave before nodding at the Seer*", "You- Continue.", "Seer- I advise you to remain vigilant around your advisor. ", "Seer- I fear he isn’t who he claims to be.", "You- Are you saying he’s a spy?", "Seer- Perhaps…", "You- What makes you say that?", "Seer- The snails whispered their concern a fortnight ago.", "Seer- My belated arrival is due to your courtier’s efforts to impede me.", "You- The Marriac Commune would never accept help from someone that isn’t one of their own.", "You- They are far too proud for that.", "Seer- Don’t be so sure to jump to conclusions.", "Seer- I only came to warn you."])
+greenDialogue = Array[String](["*You address your guards.*", "You- Bring in my advisor.", "*Your advisor walks in, flanked by two guards.*", "Advisor- What did the eccentric mystic say this time?", "Seer- …", "You- Are you a spy?", "Advisor- What? That’s preposterous—", "You- ANSWER ME!", "Advisor- What’re you going to do if I am?", "You- Guards, take him away.", "Advisor- It’s too late anyway.", "Advisor- I won’t be in a cell for long.", "Advisor- You’ll see."])
+redDialogue = Array[String](["You- I will heed your warnings.", "You- But my advisor is also very helpful, despite his flaws.", "You- I think I’ll keep him around", "Seer- Careful not to play into his hands."])
+greenChoiceText = "Confront your advisor"
+redChoiceText = "Keep an eye on your advisor"
+metadata/_custom_type_script = "uid://br4ab8xxtyphg"

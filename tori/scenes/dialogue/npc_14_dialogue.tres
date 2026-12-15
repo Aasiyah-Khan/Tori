@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://db8fuyug0pkpt"]
+
+[ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_htpsg"]
+
+[resource]
+script = ExtResource("1_htpsg")
+openingDialogue = Array[String](["Diplomat- I have urgent news. The largest of our villages have been targeted by the Marriac Commune.", "Diplomat- The head chief of the Tori requests help from every tribe who is able. ", "You- How dire is the situation?", "You- As you know, our village isn’t the largest… sending men to other villages may leave us vulnerable. ", "Diplomat- The chief deems it to be crucial in preserving the Tori.", "Advisor- And why should we help the larger tribes when they haven’t helped us at all?", "Advisor- Would they even help us if we were attacked?", "Diplomat- That doesn’t matter.", "Diplomat- What matters is following the chief’s orders"])
+greenDialogue = Array[String](["You- I apologize for my advisor’s slip of tongue.", "You- I’ll send men right away.", "You- Our leader’s wishes are of upmost importance.", "Diplomat- I will notify him of your cooperation."])
+redDialogue = Array[String](["You- Apologies, but I don’t think we can afford to send soldiers to other villages.", "You- Send my regards to the chief.", "Diplomat- As you wish.", "Diplomat- He will be most displeased."])
+greenChoiceText = "Send some of your soldiers to the other villages"
+redChoiceText = "Agree with the Advisor"
+advisorAppearsAtLine = 5
+metadata/_custom_type_script = "uid://br4ab8xxtyphg"

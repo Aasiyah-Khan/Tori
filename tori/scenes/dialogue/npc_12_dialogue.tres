@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://4wlbxqqhmbhx"]
+
+[ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_xmxkf"]
+
+[resource]
+script = ExtResource("1_xmxkf")
+openingDialogue = Array[String](["Advisor- That socialite is such a gossip. ", "Advisor- The wealthy always have too much time on their hands, throwing parties and gossiping about the smallest of things. "])
+greenDialogue = Array[String](["You- I agree. ", "You- I wish I had time for the frivolities of life. ", "Advisor- Time is something we all wish for.", "Advisor- And yet it continues to slip through our fingers."])
+redDialogue = Array[String](["You- Then why did you agree to throw a party? ", "Advisor- As I said before, our people are restless. ", "Advisor- Sometimes a party to fuel the gossip of the bored wealthy citizens is needed as a distraction."])
+greenChoiceText = "Agree"
+redChoiceText = "Why did you agree to the party?"
+useAdvisorPortrait = true
+useNPCPortrait = false
+metadata/_custom_type_script = "uid://br4ab8xxtyphg"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bqob6tsc86s2a"]
+
+[ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_q5vat"]
+
+[resource]
+script = ExtResource("1_q5vat")
+openingDialogue = Array[String](["Advisor- I bet that diplomat has traveled across the nations, meeting all kinds of people.", "Advisor: What’s your opinion on the snake people?", "You- They are…"])
+greenDialogue = Array[String](["You- They are a resilient people.", "You- Using camouflage and deception to stay on top.", "Advisor- If anyone can win against the Marriac Commune, it is them.", "You- Perhaps we should ask for their help.", "Advisor- You know they don’t help without any incentive."])
+redDialogue = Array[String](["You- They are a deceptive bunch of people.", "You- You can never tell what they’re thinking, they hide behind their tongues.", "Advisor- I admire that about them.", "You- Using deception as a means to an end is abhorrent.", "Advisor- One should use all the tools at their disposal."])
+greenChoiceText = "Resilient"
+redChoiceText = "Deceptive"
+useAdvisorPortrait = true
+useNPCPortrait = false
+metadata/_custom_type_script = "uid://br4ab8xxtyphg"

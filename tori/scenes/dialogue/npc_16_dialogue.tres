@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://b1bpaqawq8460"]
+
+[ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_byhwg"]
+
+[resource]
+script = ExtResource("1_byhwg")
+openingDialogue = Array[String](["Lieutenant- You called me?", "You- With the threat of the Marriac Commune on the horizon, it is crucial that we are prepared.", "You- How are the new recruits?", "Lieutenant- They are still new to everything, but are driven individuals. ", "Lieutenant- Our army isn’t the best at offense, but our defensive capabilities are what we take pride in.", "Advisor- I think we should work on offense then.", "Lieutenant- In such a short amount of time, I’m unsure how much we could improve.", "Advisor- The Marriac Commune may come in a month, or they may come in a year. ", "Advisor- We do not know how much time we have, but remaining purely defensive may prove to be the cause of our downfall. ", "Lieutenant- What do you think, Chief?"])
+greenDialogue = Array[String](["You- If defense is what we are best at, then let’s perfect our defensive strategies. ", "You- After all, the Marriac Commune is more likely to come sooner rather than later.", "Lieutenant- I’ll make sure to double our training time so that even the new recruits are ready."])
+redDialogue = Array[String](["You- My advisor is right; we need to be able to fight back.", "You- Start training the army in offensive formations.", "Lieutenant- As you wish.", "Lieutenant- I’ll make sure to double our training time so that even the new recruits are ready."])
+greenChoiceText = "Work on Defense"
+redChoiceText = "Work on Offense"
+metadata/_custom_type_script = "uid://br4ab8xxtyphg"

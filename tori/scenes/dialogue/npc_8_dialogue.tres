@@ -4,9 +4,9 @@
 
 [resource]
 script = ExtResource("1_u0hvt")
-openingDialogue = Array[String](["Hi", "Testing"])
-greenDialogue = Array[String](["Yes yes "])
-redDialogue = Array[String](["No no"])
-greenChoiceText = "Choose this for Yes"
-redChoiceText = "Choose this for No"
+openingDialogue = Array[String](["Diplomat- The village’s spending needs to be reexamined. ", "Diplomat- Too much is being spent on weapons and the lower class.", "Diplomat- What about the arts? The beauty of our village?", "You- (Oh snails)", "Advisor- This man is obviously insane.", "Advisor- You shouldn’t bother yourself with such trivial matters.", "Advisor- What if I took care of it for you? Handling the village’s finances, I mean.", "Diplomat- You know he comes from a lower background.", "Diplomat- He’ll definitely help those lowly peasants again."])
+greenDialogue = Array[String](["You- I think I'll keep handling the finances.", "You- Your request is duly noted."])
+redDialogue = Array[String](["You- Yes, I think it'd be best if my advisor handled the money from now on.", "You- He's always been better at math.", "You- Speak to him if you have any complaints."])
+greenChoiceText = "Fix the problem yourself"
+redChoiceText = "Let the advisor do it"
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

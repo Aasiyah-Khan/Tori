@@ -4,11 +4,11 @@
 
 [resource]
 script = ExtResource("1_6nh5t")
-openingDialogue = Array[String](["Wealthy citizen - The village’s spending needs to be reexamined. ", "Wealthy citizen - Too much is being spent on weapons and the lower class.", "Wealthy citizen - What about the arts? The beauty of our village?", "You - (Oh snails)", "Advisor - This man is obviously insane.", "Advisor - You shouldn’t bother yourself with such trivial matters.", "Advisor - What if I took care of it for you? Handling the village’s finances, I mean.", "Wealthy citizen - You know he comes from a lower background.", "Wealthy citizen - He’ll definitely help those lowly peasants again."])
-greenDialogue = Array[String](["You - I think I'll keep handling the finances.", "You - Your request is duly noted."])
-redDialogue = Array[String](["You - Yes, I think it'd be best if my advisor handled the money from now on.", "You - He's always been better at math.", "You - Speak to him if you have any complaints."])
-greenChoiceText = "Handle finances yourself"
-redChoiceText = "Let the advisor do it"
+openingDialogue = Array[String](["Villager- The roads are in bad condition.", "Villager- Just yesterday I tripped over a pothole. ", "Advisor- He’s just clumsy. I used the roads the other day, and they weren’t that bad.", "Advisor- We can’t waste important resources on frivolous things, especially with war on the horizon.", "Villager- That’s just rude. I can hear you, you know!", "Villager- Our snails need the best roads so that they can travel smoothly.", "Villager- Our snails above everything."])
+greenDialogue = Array[String](["You - Our snails above everything.", "You - I will send workers to repair the roads as soon as possible.", "You - After all, we owe the snails everything."])
+redDialogue = Array[String](["You - My advisor is right.", "Villager- You’re just like all the other members of high society.", "Villager- You don’t care unless it affects you directly."])
+greenChoiceText = "Fix the road"
+redChoiceText = "Save repairs for later"
 advisorAppearsAtLine = 5
 NPCPortrait = 4
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

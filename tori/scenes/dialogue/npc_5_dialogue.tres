@@ -4,11 +4,11 @@
 
 [resource]
 script = ExtResource("1_dy44c")
-openingDialogue = Array[String](["Social Citizen - The mood around our village has been rather dreary for some time. ", "Social Citizen - It’s almost rainy season. How about a festival and a gala to brighten things up?", "Advisor - That sounds like a splendid idea, right, Chief?", "Advisor - *Whispers* With talk of the Marriac Commune expanding ever closer to our borders, the people could use a distraction."])
-greenDialogue = Array[String](["You - A party sounds like a great idea.", "You - I trust you'll handle all of the details?", "Social Citizen - Of course, it'll be the party of the century."])
-redDialogue = Array[String](["You - Maybe this isn't the time for a party.", "You - We need to stay vigilant.", "Social Citizen - You are no fun. The people will resent you for this."])
+openingDialogue = Array[String](["Advisor- Doesn't the seer seem a bit… off?", "You- What do you mean?", "Advisor- She speaks in riddles.", "Advisor- I can never tell what she’s thinking."])
+greenDialogue = Array[String](["You- Yeah, she confuses me all the time.", "Advisor- I think you have to sound cryptic to be a seer.", "Advisor- How else would anyone believe the crazy things you spew on the daily?", "You- You don’t believe in her prophecies?", "Advisor- My fate isn’t something that can be foreseen by a crazy lady."])
+redDialogue = Array[String](["You- I could say the same thing about you.", "You- I rarely know what you’re thinking.", "Advisor- I guess I shall try to be more vocal about my opinions.", "Advisor- And here I was thinking you thought I was too vocal.", "You- Never mind, I take it back."])
 greenChoiceText = "Agree"
-redChoiceText = "Disagree"
-advisorAppearsAtLine = 3
+redChoiceText = "I could say the same about you"
+useNPCPortrait = false
 NPCPortrait = 2
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

@@ -4,10 +4,11 @@
 
 [resource]
 script = ExtResource("1_6nh5t")
-openingDialogue = Array[String](["Villager - The roads are in bad condition.", "Villager - Just yesterday I tripped over a pothole. ", "Advisor - He’s just clumsy. I used the roads the other day, and they weren’t that bad.", "Advisor - We can’t waste important resources on frivolous things, especially with war on the horizon.", "Villager - That’s just rude. I can hear you, you know!", "Villager - Our snails need the best roads so that they can travel smoothly.", "Villager - Our snails above everything."])
-greenDialogue = Array[String](["You - Our snails above everything.", "You - I will send workers to repair the roads as soon as possible.", "You - Afterall, we owe the snails everything."])
-redDialogue = Array[String](["You - My advisor is right.", "You - We have far more pressing matters to worry about, especially with the Mariac  coming soon."])
-greenChoiceText = "Fix the Road"
-redChoiceText = "Save Repairs for Later"
-advisorAppearsAtLine = 3
+openingDialogue = Array[String](["Advisor- It is normal for the roads in the village’s poorer areas to be less intact. ", "Advisor- I grew up with broken roads filled with potholes and trash."])
+greenDialogue = Array[String](["You- Is that not a reason to fix the roads? ", "Advisor- Of course. ", "Advisor- It was the villager’s fake concern for the snails that made me upset. ", "Advisor- He only cares for his own comfort, not for the snails that have a higher status in society than himself.", "You- I see… I guess I know nothing of how the lower class lives and thinks. ", "You- Thank you for this eye-opener.", "Advisor- I only wish for the best of all our people"])
+redDialogue = Array[String](["You- Then why didn’t you want the roads fixed? ", "Advisor- It is not that I didn’t want the roads fixed…", "Advisor- It’s just not urgent right now.", "Advisor- The villager’s fake concern for the snails made me upset. ", "Advisor- He only cares for his own comfort, not for the snails that have a higher status in society than himself.", "You- I see… I guess I know nothing of how the lower class lives and thinks. ", "You- Thank you for this eye-opener.", "Advisor- I only wish for the best of all our people."])
+greenChoiceText = "Is that not a reason to fix the roads? "
+redChoiceText = "Then why didn’t you want the roads fixed? "
+useAdvisorPortrait = true
+useNPCPortrait = false
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

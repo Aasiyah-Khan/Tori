@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bssmr6uymvjg"]
+
+[ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_jrmap"]
+
+[resource]
+script = ExtResource("1_jrmap")
+openingDialogue = Array[String](["Lieutenant- I have an update on the border situation.", "You- Please, go ahead.", "Lieutenant- The borders are secure.", "Lieutenant- The neighboring village has stopped messing with us.", "You- This is good news.", "You- Continue your excellent work out there, Lieutenant."])
+metadata/_custom_type_script = "uid://br4ab8xxtyphg"
