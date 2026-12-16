@@ -11,6 +11,10 @@ extends CanvasLayer
 #Signal for NPC Deletion once Dialogue is over
 signal dialogue_finished #THIS WILL BE SENT TO THE FUNCTION IN npcScript
 
+signal advisor_private_talk_finished
+
+signal advisor_second_private_talk_finished
+
 #Dialogue Stuff
 @onready var dialogueBox: Control = $DialogueBox
 @onready var dialogueText: Label = $DialogueBox/DialogueText
@@ -21,7 +25,7 @@ signal dialogue_finished #THIS WILL BE SENT TO THE FUNCTION IN npcScript
 @onready var border_3: ColorRect = $DialogueBox/Border3
 @onready var border_4: ColorRect = $DialogueBox/Border4
 
-#NPC NPC Borders
+#NPC Borders
 @onready var npc_1_border: TextureRect = $"NPC Images/NPC1Border"
 @onready var npc_2_border: TextureRect = $"NPC Images/NPC2Border"
 @onready var npc_3_border: TextureRect = $"NPC Images/NPC3Border"
@@ -88,11 +92,62 @@ var current_npc_animation_player: AnimationPlayer
 @onready var green_text: Label = $ChoiceText/GreenText
 @onready var red_text: Label = $ChoiceText/RedText
 
+#NPC Voices
+@onready var npc_voice: AudioStreamPlayer2D = $NPCAudio/NPCVoice
+
 #Typing Audio
 @onready var typing_audio: AudioStreamPlayer2D = $TypingAudio
 
 #Checks if the Advisor portrait is currently visible
 var advisor_portrait_active = false
+
+#Checks if the Advisor private conversation has started
+var advisor_private_talk_started = false
+
+#Checks if we are currently in the Advisor private conversation
+var is_advisor_private_talk = false
+
+#Checks if we are currently in the 2nd Advisor private conversation
+var is_second_advisor_private_talk = false
+
+#Transition Background
+@onready var color_rect: ColorRect = $"Transition Scene/ColorRect"
+
+#Week Text
+@onready var week_text: Label = $WeekText/WeekText
+@onready var comment: Label = $WeekText/Comment
+@onready var animated_sprite_2d: AnimatedSprite2D = $WeekText/AnimatedSprite2D
+
+#Animation Players
+@onready var transition_animation: AnimationPlayer = $TransitionAnimation
+@onready var transition_animation_2: AnimationPlayer = $TransitionAnimation2
+
+#Checkpoint Timer
+@onready var checkpoint_timer: Timer = $CheckpointTimer
+
+
+#NPC Text (Remember Text)
+@onready var villager_remember: Label = $RememberText/VillagerRemember
+@onready var lieutenant_remember: Label = $RememberText/LieutenantRemember
+@onready var social_remember: Label = $RememberText/SocialRemember
+@onready var seer_remember: Label = $RememberText/SeerRemember
+@onready var diplomat_remember: Label = $RememberText/DiplomatRemember
+@onready var advisor_remember: Label = $RememberText/AdvisorRemember
+@onready var villager_pleased: Label = $RememberText/VillagerPleased
+@onready var lieutenant_respects: Label = $RememberText/LieutenantRespects
+@onready var social_likes: Label = $RememberText/SocialLikes
+@onready var seer_appreciates: Label = $RememberText/SeerAppreciates
+@onready var diplomat_happy: Label = $RememberText/DiplomatHappy
+@onready var advisor_approves: Label = $RememberText/AdvisorApproves
+@onready var villager_unsatisfied: Label = $RememberText/VillagerUnsatisfied
+@onready var lieutenant_d_respect: Label = $RememberText/LieutenantDRespect
+@onready var social_dislikes: Label = $RememberText/SocialDislikes
+@onready var seer_upset: Label = $RememberText/SeerUpset
+@onready var diplomat_angry: Label = $RememberText/DiplomatAngry
+@onready var advisor_disagrees: Label = $RememberText/AdvisorDisagrees
+
+#Checks for Party Ending
+var party_ending_selected: bool = false
 
 func _ready() -> void:
 	#Controlling UI
@@ -122,6 +177,37 @@ func _ready() -> void:
 	npc_5_border.hide()
 	advisor_border.hide()
 	
+	#Hide Transition Background
+	color_rect.hide()
+	
+	#Hide Week Text
+	week_text.hide()
+	comment.hide()
+	animated_sprite_2d.hide()
+	
+	#Hide NPC Text (Remember Text)
+	villager_remember.hide()
+	lieutenant_remember.hide()
+	social_remember.hide()
+	seer_remember.hide()
+	diplomat_remember.hide()
+	advisor_remember.hide()
+	
+	villager_pleased.hide()
+	lieutenant_respects.hide()
+	social_likes.hide()
+	seer_appreciates.hide()
+	diplomat_happy.hide()
+	advisor_approves.hide()
+	
+	villager_unsatisfied.hide()
+	lieutenant_d_respect.hide()
+	social_dislikes.hide()
+	seer_upset.hide()
+	diplomat_angry.hide()
+	advisor_disagrees.hide()
+	
+	
 	#Connect button signals
 	#THIS IS WHERE WE GET THE SIGNAL FROM THE BUTTONS AND ITS THEN CONNECTED TO THIS FUNCTION IN THE ()
 	green_button.choice_selected.connect(_on_dialogue_button_selected)
@@ -134,12 +220,18 @@ func startDialogue(data: DialogueData):
 	currentDialogueData = data #initialization, it sends the npc's dialogue information into your DialogueManager
 	branchDialogueFinished = false #no branch dialogue is finished
 	isBranchDialogue = false #we are not reading a green or red response
-
+	
+	advisor_private_talk_started = false
+	is_advisor_private_talk = false
+	is_second_advisor_private_talk = false
+	
 	dialogueLines = data.openingDialogue #Opening dialogue is shown first and we store its dialogue into the array
 	currentLineIndex = 0 #we start at the beginning of course
 	
 	isDialogueActive = true #used to control input like our mouse clicks and makes dialogue active
-	showChoicesAfterDialogue = true #tells the dialogue system that GREEN and RED choices should appear after the opening dialogue
+	
+	#Check if this NPC has branch dialogues (Does it have green or red dialogue)
+	showChoicesAfterDialogue = not data.greenDialogue.is_empty() or not data.redDialogue.is_empty() 
 	
 	#Clear previous dialogue text
 	dialogueText.text = ""
@@ -187,6 +279,7 @@ func startDialogue(data: DialogueData):
 	#Select which NPC portrait to use
 	select_npc_portrait()
 	
+	
 	#Show the selected NPC portrait
 	if currentDialogueData.useNPCPortrait == true:
 		current_npc_portrait.show()
@@ -213,9 +306,13 @@ func startDialogue(data: DialogueData):
 		advisor_npc.show()
 		advisor_npc_animation_player.play("pop_up")
 		advisor_portrait_active = true
+		advisor_border_is_active = true
 	
 	#Check if Advisor should appear on the first line
 	check_advisor_portrait()
+	
+	#Play the NPC's neutral audio
+	play_npc_audio(currentDialogueData.neutralAudio)
 	
 	#Dialogue Text
 	dialogueText.text = dialogueLines[currentLineIndex]
@@ -246,15 +343,25 @@ func _input(event):
 			if showChoicesAfterDialogue == true:
 				green_button.visible = true
 				red_button.visible = true
-
-				green_text.text = currentDialogueData.greenChoiceText
-				red_text.text = currentDialogueData.redChoiceText
+				
+				if is_second_advisor_private_talk == true:
+					green_text.text = currentDialogueData.advisorSecondPrivateGreenChoiceText
+					red_text.text = currentDialogueData.advisorSecondPrivateRedChoiceText
+				
+				elif is_advisor_private_talk == true:
+					green_text.text = currentDialogueData.advisorPrivateGreenChoiceText
+					red_text.text = currentDialogueData.advisorPrivateRedChoiceText
+				
+				else:
+					green_text.text = currentDialogueData.greenChoiceText
+					red_text.text = currentDialogueData.redChoiceText
 				
 				green_text.show()
 				red_text.show()
+			
 			else:
 				advanceDialogue()
-
+		
 		else:
 			advanceDialogue()
 
@@ -290,7 +397,9 @@ func advanceDialogue():
 		timer.stop()
 		
 		#Check if the GREEN or RED dialogue has finished
-		if isBranchDialogue == true: 
+		#Or if there's no branch dialogue (EMPTY DATA IN THE INDEX OR LINE)
+		#BOTH HAVE TO BE EMPTY (which is why we use AND and () )
+		if isBranchDialogue == true or (currentDialogueData.greenDialogue.is_empty() and currentDialogueData.redDialogue.is_empty()): 
 			
 			#Hide all npc/text borders:
 			border_1.hide()
@@ -305,14 +414,14 @@ func advanceDialogue():
 			advisor_border.hide()
 			
 			#NPC Portrait Pop Down Animations
-			if currentDialogueData.useNPCPortrait == true:
+			if currentDialogueData.useNPCPortrait == true and is_advisor_private_talk == false:
 				current_npc_animation_player.play("pop_down")
 			
 			if advisor_portrait_active == true:
 				advisor_npc_animation_player.play("pop_down")
 			
 			#Wait for the NPC Portrait animations to finish
-			if currentDialogueData.useNPCPortrait == true:
+			if currentDialogueData.useNPCPortrait == true and is_advisor_private_talk == false:
 				await current_npc_animation_player.animation_finished
 			
 			if advisor_portrait_active == true:
@@ -337,8 +446,39 @@ func advanceDialogue():
 			#Self Explanatory
 			branchDialogueFinished = true
 			
-			#Tell NPCManager the conversation is finished
-			dialogue_finished.emit()
+			#Reset Advisor
+			advisor_portrait_active = false
+			advisor_border_is_active = false
+			
+			#THIS IS IF THE REGUALR NPC CONVO IS FINISHED (SO AFTER DO THIS)
+			
+			#Check if this was the Advisor's private conversation
+			if is_second_advisor_private_talk == true:
+				is_second_advisor_private_talk = false
+				is_advisor_private_talk = false
+				
+				#Tell NPCManager the second private conversation is finished
+				advisor_second_private_talk_finished.emit()
+
+			elif is_advisor_private_talk == true:
+				is_advisor_private_talk = false
+				
+				#Tell NPCManager the first private conversation is finished
+				advisor_private_talk_finished.emit()
+			
+			else:
+				#Check if this is the Party Ending NPC
+				#The first arguement is so we can put this on NPC 7 (So the is_party_ending is enabled for NPC7)
+				#The second arguement is for the green button, which makes the boolean true after you press it
+				if currentDialogueData.is_this_party_ending == true and party_ending_selected == true:
+					await start_party_ending()
+					return
+				
+				#Tell NPCController the regular conversation is finished
+				advisor_portrait_active = false
+				advisor_border_is_active = false
+				
+				dialogue_finished.emit()
 
 
 func _on_timer_timeout() -> void:
@@ -355,9 +495,18 @@ func _on_timer_timeout() -> void:
 		if showChoicesAfterDialogue == true:
 			green_button.visible = true
 			red_button.visible = true
+			
+			if is_second_advisor_private_talk == true:
+				green_text.text = currentDialogueData.advisorSecondPrivateGreenChoiceText
+				red_text.text = currentDialogueData.advisorSecondPrivateRedChoiceText
+			
+			elif is_advisor_private_talk == true:
+				green_text.text = currentDialogueData.advisorPrivateGreenChoiceText
+				red_text.text = currentDialogueData.advisorPrivateRedChoiceText
 
-			green_text.text = currentDialogueData.greenChoiceText
-			red_text.text = currentDialogueData.redChoiceText
+			else:
+				green_text.text = currentDialogueData.greenChoiceText
+				red_text.text = currentDialogueData.redChoiceText
 
 			green_text.show()
 			red_text.show()
@@ -366,16 +515,54 @@ func _on_timer_timeout() -> void:
 func _on_dialogue_button_selected(choice: String) -> void:
 	#Testing
 	print("Dialogue Manager received: ", choice)
-
+	
+	#Only award points for regular NPC choices
+	if is_advisor_private_talk == false and is_second_advisor_private_talk == false:
+		if choice == "GREEN" and currentDialogueData.green_choice_gives_points == true:
+			GameData.total_points += 5
+		
+		elif choice == "RED" and currentDialogueData.red_choice_gives_points == true:
+			GameData.total_points += 5
+		
+		print("Total Points: ", GameData.total_points)
+	
 	#Hide the choice text after a button is selected
 	green_text.hide()
 	red_text.hide()
 
 	if choice == "GREEN":
-		playBranchDialogue(currentDialogueData.greenDialogue)
+		#First check if you have the party ending
+		if currentDialogueData.is_this_party_ending == true:
+			party_ending_selected = true
+		
+		if is_second_advisor_private_talk == true:
+			play_npc_audio(currentDialogueData.advisorSecondPrivateChoice1Audio)
+			playBranchDialogue(currentDialogueData.advisorSecondPrivateGreenDialogue)
+		
+		elif is_advisor_private_talk == true:
+			play_npc_audio(currentDialogueData.advisorPrivateChoice1Audio)
+			playBranchDialogue(currentDialogueData.advisorPrivateGreenDialogue)
+
+		else:
+			play_npc_audio(currentDialogueData.choice1Audio)
+			playBranchDialogue(currentDialogueData.greenDialogue)
 		
 	elif choice == "RED":
-		playBranchDialogue(currentDialogueData.redDialogue)
+		#So you don't trigger the party ending (it's supposed to be green only
+		party_ending_selected = false
+		
+		
+		if is_second_advisor_private_talk == true:
+			play_npc_audio(currentDialogueData.advisorSecondPrivateChoice2Audio)
+			playBranchDialogue(currentDialogueData.advisorSecondPrivateRedDialogue)
+		
+		elif is_advisor_private_talk == true:
+			play_npc_audio(currentDialogueData.advisorPrivateChoice2Audio)
+			playBranchDialogue(currentDialogueData.advisorPrivateRedDialogue)
+
+		else:
+			play_npc_audio(currentDialogueData.choice2Audio)
+			playBranchDialogue(currentDialogueData.redDialogue)
 
 
 func playBranchDialogue(lines: Array[String]):
@@ -419,6 +606,9 @@ func check_advisor_portrait():
 			#Wait for animation to finish
 			await advisor_npc_animation_player.animation_finished
 			
+			#Play Advisor Arrival Audio
+			play_npc_audio(currentDialogueData.advisorArrivalAudio)
+			
 			#Activate Advisor Border
 			advisor_border_is_active = true
 			
@@ -432,6 +622,8 @@ func check_advisor_portrait():
 			await advisor_npc_animation_player.animation_finished
 			advisor_npc.hide()
 			advisor_portrait_active = false
+			advisor_border_is_active = false
+			advisor_border.hide()
 
 
 func select_npc_portrait():
@@ -525,7 +717,7 @@ func check_speaker():
 			npc_4_border.hide()
 	
 	#Diplomat Border
-	elif dialogueLines[currentLineIndex].begins_with("Wealthy"):
+	elif dialogueLines[currentLineIndex].begins_with("Diplomat"):
 		if npc5_border_is_active == true:
 			npc_5_border.show()
 	
@@ -539,3 +731,237 @@ func check_speaker():
 		
 		else:
 			advisor_border.hide()
+
+#Play NPC Audio
+func play_npc_audio(audio: AudioStream):
+	if audio == null:
+		return
+
+	npc_voice.stop()
+	npc_voice.stream = audio
+	npc_voice.play()
+
+#Start Advisor Private Conversation
+func start_advisor_private_talk():
+	#Make sure this only happens once
+	advisor_private_talk_started = true
+	is_advisor_private_talk = true
+
+	#Stop regular dialogue
+	isDialogueActive = false
+	timer.stop()
+	
+	#Clear previous dialogue text
+	dialogueText.text = ""
+	dialogueText.visible_characters = 0
+	
+	#Show dialogue box again
+	dialogueBox.show()
+
+	#Hide choices
+	green_button.hide()
+	red_button.hide()
+	green_text.hide()
+	red_text.hide()
+
+	#Show Advisor
+	advisor_npc.show()
+	advisor_npc_animation_player.play("pop_up")
+	advisor_portrait_active = true
+
+	#Wait for animation
+	await advisor_npc_animation_player.animation_finished
+
+	#Play Advisor Arrival Audio
+	play_npc_audio(currentDialogueData.advisorArrivalAudio)
+
+	#Load Advisor Private Opening Dialogue
+	dialogueLines = currentDialogueData.advisorPrivateOpeningDialogue
+	currentLineIndex = 0
+
+	if dialogueLines.is_empty():
+		print("Advisor private dialogue is empty!")
+		return
+
+	#Show first line
+	dialogueText.text = dialogueLines[currentLineIndex]
+	dialogueText.visible_characters = 0
+
+	#Activate Advisor Border
+	advisor_border_is_active = true
+	check_speaker()
+
+	#Use Advisor private dialogue settings
+	isBranchDialogue = false
+	showChoicesAfterDialogue = true
+	isDialogueActive = true
+
+	#Play private neutral audio
+	play_npc_audio(currentDialogueData.advisorPrivateNeutralAudio)
+
+	#Start typing
+	timer.start()
+
+
+#Start Second Advisor Private Conversation
+func start_second_advisor_private_talk():
+	#Make sure this only happens once
+	advisor_private_talk_started = true
+	is_advisor_private_talk = true
+	is_second_advisor_private_talk = true
+
+	#Stop regular dialogue
+	isDialogueActive = false
+	timer.stop()
+
+	#Clear previous dialogue text
+	dialogueText.text = ""
+	dialogueText.visible_characters = 0
+
+	#Show dialogue box again
+	dialogueBox.show()
+
+	#Hide choices
+	green_button.hide()
+	red_button.hide()
+	green_text.hide()
+	red_text.hide()
+
+	#Show Advisor
+	advisor_npc.show()
+	advisor_npc_animation_player.play("pop_up")
+	advisor_portrait_active = true
+
+	#Wait for animation
+	await advisor_npc_animation_player.animation_finished
+
+	#Load Second Advisor Private Opening Dialogue
+	dialogueLines = currentDialogueData.advisorSecondPrivateOpeningDialogue
+	currentLineIndex = 0
+
+	if dialogueLines.is_empty():
+		print("Second Advisor private dialogue is empty!")
+		return
+
+	#Show first line
+	dialogueText.text = dialogueLines[currentLineIndex]
+	dialogueText.visible_characters = 0
+
+	#Activate Advisor Border
+	advisor_border_is_active = true
+	check_speaker()
+
+	#Use second private dialogue settings
+	isBranchDialogue = false
+	showChoicesAfterDialogue = true
+	isDialogueActive = true
+
+	#Play second private neutral audio
+	play_npc_audio(currentDialogueData.advisorSecondPrivateNeutralAudio)
+
+	#Start typing
+	timer.start()
+
+
+func run_checkpoint(checkpoint_number: int) -> bool:
+	#Hide Dialogue Stuff
+	dialogueText.text = ""
+	dialogueText.visible_characters = 0
+	dialogueBox.hide()
+
+	#Show transition elements
+	color_rect.show()
+	week_text.show()
+	comment.show()
+	animated_sprite_2d.show()
+
+	#Play both transition animations
+	transition_animation.play("fade_in")
+	transition_animation_2.play("fade_in")
+
+	#Wait for both animations
+	await transition_animation.animation_finished
+	await transition_animation_2.animation_finished
+
+	#Wait for 2 seconds
+	checkpoint_timer.start()
+	await checkpoint_timer.timeout
+
+	#Ending scene to load if the player fails
+	var ending_scene = ""
+
+	match checkpoint_number:
+
+		1, 2, 6, 7:
+			pass
+
+		3:
+			if GameData.total_points < 10:
+				ending_scene = "res://scenes/ending_1.tscn"
+
+		4:
+			if GameData.total_points < 20:
+				ending_scene = "res://scenes/ending_2.tscn"
+
+		5:
+			if GameData.total_points < 30:
+				ending_scene = "res://scenes/ending_3.tscn"
+
+		8:
+			if GameData.total_points >= 30 and GameData.total_points <= 39:
+				ending_scene = "res://scenes/ending_4.tscn"
+
+			elif GameData.total_points >= 40 and GameData.total_points <= 49:
+				ending_scene = "res://scenes/ending_5.tscn"
+
+			elif GameData.total_points == 50:
+				ending_scene = "res://scenes/true_ending.tscn"
+
+	#Check if the player failed
+	if ending_scene != "":
+		print("Loading ending: ", ending_scene)
+		print("Total points: ", GameData.total_points)
+	
+		var error = get_tree().change_scene_to_file(ending_scene)
+	
+		if error != OK:
+			print("ERROR: Could not load ending scene: ", ending_scene)
+		
+		return false
+	
+	#Player passed, so fade out both animations
+	transition_animation.play("fade_out")
+	transition_animation_2.play("fade_out")
+	
+	await transition_animation.animation_finished
+	await transition_animation_2.animation_finished
+	
+	#Hide transition elements
+	color_rect.hide()
+	week_text.hide()
+	comment.hide()
+	animated_sprite_2d.hide()
+	
+	return true
+
+
+func start_party_ending():
+	#Clear dialogue
+	dialogueText.text = ""
+	dialogueText.visible_characters = 0
+	dialogueBox.hide()
+
+	#Show transition elements
+	color_rect.show()
+
+	#Play transition animations
+	transition_animation.play("fade_in")
+
+	await transition_animation.animation_finished
+
+	#Wait for 2 seconds
+	checkpoint_timer.start()
+	await checkpoint_timer.timeout
+
+	#Load Party Ending
+	get_tree().change_scene_to_file("res://scenes/party_ending.tscn")

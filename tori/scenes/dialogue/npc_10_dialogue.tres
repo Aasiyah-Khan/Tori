@@ -1,8 +1,13 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bssmr6uymvjg"]
 
+[ext_resource type="AudioStream" uid="uid://da4w5u7cyyg8g" path="res://assets/audio/lieutenant_neutral.wav" id="1_4vfcl"]
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_jrmap"]
 
 [resource]
 script = ExtResource("1_jrmap")
-openingDialogue = Array[String](["Lieutenant- I have an update on the border situation.", "You- Please, go ahead.", "Lieutenant- The borders are secure.", "Lieutenant- The neighboring village has stopped messing with us.", "You- This is good news.", "You- Continue your excellent work out there, Lieutenant."])
+openingDialogue = Array[String](["Lieutenant - I have an update on the border situation.", "You - Please, go ahead.", "Lieutenant - The borders are secure.", "Lieutenant - The neighboring village has stopped messing with us.", "You - This is good news.", "You - Continue your excellent work out there, Lieutenant."])
+neutralAudio = ExtResource("1_4vfcl")
+NPCPortrait = 1
+triggers_checkpoint = true
+checkpoint_number = 3
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

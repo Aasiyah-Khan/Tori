@@ -3,10 +3,207 @@
 [ext_resource type="Texture2D" uid="uid://ba1yhmj5du5dn" path="res://assets/images/sprites/partyending_frame1.png" id="1_7gyc7"]
 [ext_resource type="Texture2D" uid="uid://5uku1eci341i" path="res://assets/images/sprites/partyending_frame2.png" id="2_j65m6"]
 [ext_resource type="Texture2D" uid="uid://c5e1qqtaf3phh" path="res://assets/images/sprites/partyending_frame3.png" id="3_byb53"]
+[ext_resource type="FontFile" uid="uid://x8cc8xwt0wft" path="res://assets/fonts/PhantomGuardiansCoolGamingBold-q2Rlx.otf" id="4_u85tw"]
+[ext_resource type="AudioStream" uid="uid://bihvw0iwjqfyf" path="res://assets/audio/clickAudio.wav" id="5_bqmso"]
+[ext_resource type="Script" uid="uid://bpnigwovywtgu" path="res://scripts/dialogue_manager_8.gd" id="5_wx2ps"]
+[ext_resource type="AudioStream" uid="uid://cnry08vfdql1d" path="res://assets/audio/PartyMusic.wav" id="6_u85tw"]
+[ext_resource type="AudioStream" uid="uid://brx244j6ddecl" path="res://assets/audio/EndingMusic1.wav" id="6_wx2ps"]
+[ext_resource type="AudioStream" uid="uid://cid1fvodnl1j5" path="res://assets/audio/crow1.mp3" id="7_bo74q"]
+[ext_resource type="AudioStream" uid="uid://chq0ao68hmhgx" path="res://assets/audio/crow3.mp3" id="8_wnlvs"]
+[ext_resource type="AudioStream" uid="uid://ddtpqikioqmws" path="res://assets/audio/celebration1.mp3" id="9_556q6"]
+[ext_resource type="AudioStream" uid="uid://1wkqltqqkle6" path="res://assets/audio/fire.mp3" id="10_qi86u"]
+[ext_resource type="AudioStream" uid="uid://bt2fbr34qlj4k" path="res://assets/audio/wind.mp3" id="13_bo74q"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fa73c"]
+font = ExtResource("4_u85tw")
+font_size = 32
+
+[sub_resource type="Animation" id="Animation_dywgc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Images/Frame1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Images/Frame2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../Images/Frame3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Images/ending_text:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_rv8yv"]
+resource_name = "ending_text_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Images/ending_text:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0009999999, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0cjrj"]
+resource_name = "frame1_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Images/Frame1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_tqtxn"]
+resource_name = "frame1_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Images/Frame1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_w316i"]
+resource_name = "frame2_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Images/Frame2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0009999999, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_m8s7p"]
+resource_name = "frame2_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Images/Frame2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0sim4"]
+resource_name = "frame3_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Images/Frame3:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cau2h"]
+resource_name = "frame3_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Images/Frame3:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bqmso"]
+_data = {
+&"RESET": SubResource("Animation_dywgc"),
+&"ending_text_in": SubResource("Animation_rv8yv"),
+&"frame1_in": SubResource("Animation_0cjrj"),
+&"frame1_out": SubResource("Animation_tqtxn"),
+&"frame2_in": SubResource("Animation_w316i"),
+&"frame2_out": SubResource("Animation_m8s7p"),
+&"frame3_in": SubResource("Animation_0sim4"),
+&"frame3_out": SubResource("Animation_cau2h")
+}
 
 [node name="PartyEnding" type="Node2D" unique_id=816472488]
 
 [node name="Images" type="CanvasLayer" parent="." unique_id=1044431407]
+
+[node name="ColorRect" type="ColorRect" parent="Images" unique_id=249775629]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="Frame1" type="TextureRect" parent="Images" unique_id=35610725]
 anchors_preset = 15
@@ -35,4 +232,87 @@ grow_vertical = 2
 texture = ExtResource("3_byb53")
 metadata/_edit_use_anchors_ = true
 
+[node name="ending_text" type="Label" parent="Images" unique_id=964914398]
+offset_left = 5.0
+offset_right = 258.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(0.7377727, 0.6866774, 0.4823162, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_u85tw")
+theme_override_font_sizes/font_size = 88
+text = "Party Ending"
+
 [node name="DialogueManager8" type="CanvasLayer" parent="." unique_id=399240189]
+script = ExtResource("5_wx2ps")
+
+[node name="DialogueBox" type="Control" parent="DialogueManager8" unique_id=475254610]
+z_index = 1
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -167.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="DialogueManager8/DialogueBox" unique_id=1640406460]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="DialogueText" type="Label" parent="DialogueManager8/DialogueBox" unique_id=565318048]
+layout_mode = 1
+offset_right = 1157.0
+offset_bottom = 106.0
+theme_override_colors/font_shadow_color = Color(0.23921569, 0.24313726, 0.19607843, 1)
+label_settings = SubResource("LabelSettings_fa73c")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Timer" type="Timer" parent="." unique_id=466365978]
+wait_time = 0.05
+
+[node name="Audios" type="Node2D" parent="." unique_id=1362233684]
+
+[node name="TypingAudio" type="AudioStreamPlayer2D" parent="Audios" unique_id=2113336055]
+stream = ExtResource("5_bqmso")
+volume_db = -4.0
+pitch_scale = 0.45
+
+[node name="Music" type="AudioStreamPlayer2D" parent="Audios" unique_id=778176665]
+stream = ExtResource("6_u85tw")
+autoplay = true
+
+[node name="Music2" type="AudioStreamPlayer2D" parent="Audios" unique_id=723457249]
+stream = ExtResource("6_wx2ps")
+volume_db = 2.0
+
+[node name="Crow" type="AudioStreamPlayer2D" parent="Audios" unique_id=589994948]
+stream = ExtResource("7_bo74q")
+
+[node name="Crow2" type="AudioStreamPlayer2D" parent="Audios" unique_id=753933842]
+stream = ExtResource("8_wnlvs")
+
+[node name="Celebration" type="AudioStreamPlayer2D" parent="Audios" unique_id=731727179]
+stream = ExtResource("9_556q6")
+volume_db = -10.0
+
+[node name="Fire" type="AudioStreamPlayer2D" parent="Audios" unique_id=992312204]
+stream = ExtResource("10_qi86u")
+
+[node name="Wind" type="AudioStreamPlayer2D" parent="Audios" unique_id=903186715]
+stream = ExtResource("13_bo74q")
+pitch_scale = 4.0
+
+[node name="FadeInAnimation" type="AnimationPlayer" parent="." unique_id=474750907]
+root_node = NodePath("../Audios/Music")
+libraries/ = SubResource("AnimationLibrary_bqmso")
+
+[connection signal="timeout" from="Timer" to="DialogueManager8" method="_on_timer_timeout"]

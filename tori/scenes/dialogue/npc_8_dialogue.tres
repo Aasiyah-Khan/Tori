@@ -1,14 +1,33 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://ujhyx5olt6em"]
 
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="1_8yrgp"]
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_u0hvt"]
+[ext_resource type="AudioStream" uid="uid://dudldcvcgkr8a" path="res://assets/audio/advisor_negative.wav" id="2_4fbyx"]
+[ext_resource type="AudioStream" uid="uid://dbsf1bktes2qb" path="res://assets/audio/wealthy_positive.wav" id="4_bchku"]
+[ext_resource type="AudioStream" uid="uid://dbwvw8vyy1l26" path="res://assets/audio/wealthy_negative.wav" id="5_dptq7"]
+[ext_resource type="AudioStream" uid="uid://d07cdr4wyi4p8" path="res://assets/audio/wealthy_neutral.wav" id="6_dysif"]
 
 [resource]
 script = ExtResource("1_u0hvt")
-openingDialogue = Array[String](["Diplomat- The village’s spending needs to be reexamined. ", "Diplomat- Too much is being spent on weapons and the lower class.", "Diplomat- What about the arts? The beauty of our village?", "You- (Oh snails)", "Advisor- This man is obviously insane.", "Advisor- You shouldn’t bother yourself with such trivial matters.", "Advisor- What if I took care of it for you? Handling the village’s finances, I mean.", "Diplomat- You know he comes from a lower background.", "Diplomat- He’ll definitely help those lowly peasants again."])
-greenDialogue = Array[String](["You- I think I'll keep handling the finances.", "You- Your request is duly noted."])
-redDialogue = Array[String](["You- Yes, I think it'd be best if my advisor handled the money from now on.", "You- He's always been better at math.", "You- Speak to him if you have any complaints."])
+openingDialogue = Array[String](["Diplomat - The village’s spending needs to be reexamined. ", "Diplomat - Too much is being spent on weapons and the lower class.", "Diplomat - What about the arts? The beauty of our village?", "You - (Oh snails)", "Advisor - This man is obviously insane.", "Advisor - You shouldn’t bother yourself with such trivial matters.", "Advisor - What if I took care of it for you? Handling the village’s finances, I mean.", "Diplomat - You know he comes from a lower background.", "Diplomat - He’ll definitely help those lowly peasants again."])
+greenDialogue = Array[String](["You - I think I'll keep handling the finances.", "You - Your request is duly noted."])
+redDialogue = Array[String](["You - Yes, I think it'd be best if my advisor handled the money from now on.", "You - He's always been better at math.", "You - Speak to him if you have any complaints."])
+neutralAudio = ExtResource("6_dysif")
+choice1Audio = ExtResource("4_bchku")
+choice2Audio = ExtResource("5_dptq7")
+advisorArrivalAudio = ExtResource("1_8yrgp")
 greenChoiceText = "Fix the problem yourself"
 redChoiceText = "Let the advisor do it"
-advisorAppearsAtLine = 4
-NPCPortrait = 5
+advisorAppearsAtLine = 5
+NPCPortrait = 4
+useAdvisorPrivateTalk = true
+advisorPrivateOpeningDialogue = Array[String](["Advisor - I hate wealthy people who think they’re entitled to everything.", "Advisor - They’re always stepping over others to keep their precious shells.", "Advisor - Anything to stay at the top."])
+advisorPrivateGreenDialogue = Array[String](["You - Aren’t you a bit like that?", "Advisor - *Scoffs* You’re right. I’d do anything to stay at the top.", "Advisor - But that’s because I clawed my way up here all by myself.", "Advisor - I deserve to be where I am.", "Advisor - I wasn’t handed anything on a silver platter.", "You - …"])
+advisorPrivateRedDialogue = Array[String](["You - Do you hate them because of your impoverished background?", "Advisor - You wouldn’t understand, would you?", "Advisor - How it feels to have nothing.", "You - *I understand more than he thinks…*", "You - I guess not."])
+advisorPrivateGreenChoiceText = "Compare them to him"
+advisorPrivateRedChoiceText = "Bring up his past"
+advisorPrivateNeutralAudio = ExtResource("1_8yrgp")
+advisorPrivateChoice1Audio = ExtResource("2_4fbyx")
+advisorPrivateChoice2Audio = ExtResource("2_4fbyx")
+green_choice_gives_points = true
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

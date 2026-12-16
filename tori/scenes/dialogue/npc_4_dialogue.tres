@@ -1,14 +1,36 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bhureavhulx5s"]
 
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_6lcvh"]
+[ext_resource type="AudioStream" uid="uid://cg2xttfhk6ws4" path="res://assets/audio/advisor_positive.wav" id="1_qssaa"]
+[ext_resource type="AudioStream" uid="uid://dudldcvcgkr8a" path="res://assets/audio/advisor_negative.wav" id="2_1xybq"]
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="3_dsggu"]
+[ext_resource type="AudioStream" uid="uid://cus45xl2tvda1" path="res://assets/audio/seer_negative.wav" id="4_bs1x7"]
+[ext_resource type="AudioStream" uid="uid://b51t5b5bsh2pt" path="res://assets/audio/seer_positive.wav" id="5_0x68a"]
+[ext_resource type="AudioStream" uid="uid://dlvy7llultxad" path="res://assets/audio/seer_neutral.wav" id="6_c1o4y"]
 
 [resource]
 script = ExtResource("1_6lcvh")
-openingDialogue = Array[String](["Seer- The snails have their eyestalks craned toward the sky.", "Seer- I fear disaster is imminent.", "You- What do you mean?", "Seer- I mean exactly as I say. ", "Seer- If we don’t make preparations, we are doomed.", "Seer- Time moves not at a snail's pace, but as fast as a bird's wingbeats.", "Advisor- Perhaps we should heed the seer’s advice. ", "Advisor- Allow me to make preparations."])
-greenDialogue = Array[String](["You- This threat you speak of… It’s the Marriac Commune, correct?", "Seer- Time will only tell.", "You- I’ll entrust my advisor to take care of it.", "You- He’s just as capable as I am, if not more.", "Seer- As you wish."])
-redDialogue = Array[String](["You- This threat you speak of… It’s the Marriac Commune, correct?", "Seer- Time will only tell.", "You- I believe it would be best if I personally oversaw the preparations.", "You- We need to do all we can in preparation for whatever disaster.", "Advisor- I will help as best I can."])
+openingDialogue = Array[String](["Seer - The snails have their eyestalks craned toward the sky.", "Seer - I fear disaster is imminent.", "You - What do you mean?", "Seer - I mean exactly as I say. ", "Seer - If we don’t make preparations, we are doomed.", "Seer - Time moves not at a snail's pace, but as fast as a bird's wingbeats.", "Advisor - Perhaps we should heed the seer’s advice. ", "Advisor - Allow me to make preparations."])
+greenDialogue = Array[String](["You - This threat you speak of… It’s the Mariac Commune, correct?", "Seer - Time will only tell.", "You - I’ll entrust my advisor to take care of it.", "You - He’s just as capable as I am, if not more.", "Seer - As you wish."])
+redDialogue = Array[String](["You - This threat you speak of… It’s the Mariac Commune, correct?", "Seer - Time will only tell.", "You - I believe it would be best if I personally oversaw the preparations.", "You - We need to do all we can in preparation for whatever disaster.", "Advisor - I will help as best I can."])
+neutralAudio = ExtResource("6_c1o4y")
+choice1Audio = ExtResource("4_bs1x7")
+choice2Audio = ExtResource("5_0x68a")
+advisorArrivalAudio = ExtResource("3_dsggu")
 greenChoiceText = "Let the advisor do it"
 redChoiceText = "Make preparations yourself"
-advisorAppearsAtLine = 6
-NPCPortrait = 4
+advisorAppearsAtLine = 7
+NPCPortrait = 3
+useAdvisorPrivateTalk = true
+advisorPrivateOpeningDialogue = Array[String](["Advisor - Doesn't the seer seem a bit… off?", "You - What do you mean?", "Advisor - She speaks in riddles.", "Advisor - I can never tell what she’s thinking."])
+advisorPrivateGreenDialogue = Array[String](["You - Yeah, she confuses me all the time.", "Advisor - I think you have to sound cryptic to be a seer.", "Advisor - How else would anyone believe the crazy things you spew on the daily?", "You - You don’t believe in her prophecies?", "Advisor - My fate isn’t something that can be foreseen by a crazy lady."])
+advisorPrivateRedDialogue = Array[String](["You - I could say the same thing about you.", "You - I rarely know what you’re thinking.", "Advisor - I guess I shall try to be more vocal about my opinions.", "Advisor - And here I was thinking you thought I was too vocal.", "You - Never mind, I take it back."])
+advisorPrivateGreenChoiceText = "Agree"
+advisorPrivateRedChoiceText = "I could say the same about you"
+advisorPrivateNeutralAudio = ExtResource("3_dsggu")
+advisorPrivateChoice1Audio = ExtResource("1_qssaa")
+advisorPrivateChoice2Audio = ExtResource("2_1xybq")
+red_choice_gives_points = true
+triggers_checkpoint = true
+checkpoint_number = 2
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

@@ -1,14 +1,44 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://41pqbrlvj1dr"]
 
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_gc4qm"]
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="1_okrvh"]
+[ext_resource type="AudioStream" uid="uid://v1q1r3geamey" path="res://assets/audio/social_positive.wav" id="2_b2fhv"]
+[ext_resource type="AudioStream" uid="uid://cg2xttfhk6ws4" path="res://assets/audio/advisor_positive.wav" id="2_vexap"]
+[ext_resource type="AudioStream" uid="uid://dudldcvcgkr8a" path="res://assets/audio/advisor_negative.wav" id="3_palhd"]
+[ext_resource type="AudioStream" uid="uid://br34sw5fc0s58" path="res://assets/audio/social_negative.wav" id="3_vexap"]
+[ext_resource type="AudioStream" uid="uid://br3rgdbl66jsm" path="res://assets/audio/social_neutral.wav" id="4_palhd"]
 
 [resource]
 script = ExtResource("1_gc4qm")
-openingDialogue = Array[String](["Socialite- The mood around our village has been rather dreary for some time. ", "Socialite- It’s almost rainy season. How about a festival and a gala to brighten things up?", "Advisor- That sounds like a splendid idea, right, Chief?", "Advisor- *Whispers* With talk of the Marriac Commune expanding ever closer to our borders, the people could use a distraction.  "])
-greenDialogue = Array[String](["You - A party sounds like a great idea.", "You - I trust you'll handle all of the details?", "Socialite- Of course, it'll be the party of the century."])
-redDialogue = Array[String](["You - Maybe this isn't the time for a party.", "You - We need to stay vigilant.", "Socialite- You are no fun. The people will resent you for this."])
+openingDialogue = Array[String](["Socialite - The mood around our village has been rather dreary for some time. ", "Socialite - It’s almost rainy season. How about a festival and a gala to brighten things up?", "Advisor - That sounds like a splendid idea, right, Chief?", "Advisor - *Whispers* With talk of the Mariac Commune expanding ever closer to our borders, the people could use a distraction.  "])
+greenDialogue = Array[String](["You - A party sounds like a great idea.", "You - I trust you'll handle all of the details?", "Socialite - Of course, it'll be the party of the century."])
+redDialogue = Array[String](["You - Maybe this isn't the time for a party.", "You - We need to stay vigilant.", "Socialite - You are no fun. The people will resent you for this."])
+neutralAudio = ExtResource("4_palhd")
+choice1Audio = ExtResource("2_b2fhv")
+choice2Audio = ExtResource("3_vexap")
+advisorArrivalAudio = ExtResource("1_okrvh")
 greenChoiceText = "Agree"
 redChoiceText = "Disagree"
-advisorAppearsAtLine = 2
-NPCPortrait = 3
+advisorAppearsAtLine = 3
+NPCPortrait = 2
+useAdvisorPrivateTalk = true
+advisorPrivateOpeningDialogue = Array[String](["Advisor - That socialite is such a gossip.", "Advisor - The wealthy always have too much time on their hands, throwing parties and gossiping about the smallest of things."])
+advisorPrivateGreenDialogue = Array[String](["You - I agree.", "You - I wish I had time for the frivolities of life.", "Advisor - Time is something we all wish for.", "Advisor - And yet it continues to slip through our fingers."])
+advisorPrivateRedDialogue = Array[String](["You - Then why did you agree to throw a party?", "Advisor - As I said before, our people are restless.", "Advisor - Sometimes a party to fuel the gossip of the bored wealthy citizens is needed as a distraction."])
+advisorPrivateGreenChoiceText = "Agree"
+advisorPrivateRedChoiceText = "Why did you agree to the party?"
+advisorPrivateNeutralAudio = ExtResource("1_okrvh")
+advisorPrivateChoice1Audio = ExtResource("2_vexap")
+advisorPrivateChoice2Audio = ExtResource("3_palhd")
+useSecondAdvisorPrivateTalk = true
+advisorSecondPrivateOpeningDialogue = Array[String](["Advisor - I took a walk through the village the other day. ", "Advisor- The people are worried about the Mariac Commune.", "Advisor - Everyone seems… on edge.", "You - Which is why we need to make as many preparations possible.", "You - To put everyone’s minds at ease.", "Advisor - Perhaps it would’ve been best to try to keep the common citizen in the dark.", "Advisor - What’s the point of living in fear if you can’t do anything about it?"])
+advisorSecondPrivateGreenDialogue = Array[String](["You - If I had the power to keep rumors away, then our people wouldn’t live in fear.", "Advisor - Fear is a powerful tool."])
+advisorSecondPrivateRedDialogue = Array[String](["You - People have the right to be informed about what’s happening around them.", "Advisor - Even if it brings them fear?", "Advisor - Fear is a powerful tool.", "You - So is information.", "Advisor - Only when used correctly."])
+advisorSecondPrivateGreenChoiceText = "Agree"
+advisorSecondPrivateRedChoiceText = "Disagree"
+advisorSecondPrivateNeutralAudio = ExtResource("1_okrvh")
+advisorSecondPrivateChoice1Audio = ExtResource("2_vexap")
+advisorSecondPrivateChoice2Audio = ExtResource("3_palhd")
+red_choice_gives_points = true
+is_this_party_ending = true
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

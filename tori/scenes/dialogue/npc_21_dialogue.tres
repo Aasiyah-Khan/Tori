@@ -1,12 +1,35 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://dn2tqcfea3iqr"]
 
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="1_a4raq"]
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_jhrq2"]
+[ext_resource type="AudioStream" uid="uid://cg2xttfhk6ws4" path="res://assets/audio/advisor_positive.wav" id="2_1yev1"]
+[ext_resource type="AudioStream" uid="uid://br3rgdbl66jsm" path="res://assets/audio/social_neutral.wav" id="2_2q2ow"]
+[ext_resource type="AudioStream" uid="uid://v1q1r3geamey" path="res://assets/audio/social_positive.wav" id="2_3vlq1"]
+[ext_resource type="AudioStream" uid="uid://br34sw5fc0s58" path="res://assets/audio/social_negative.wav" id="3_1yev1"]
 
 [resource]
 script = ExtResource("1_jhrq2")
-openingDialogue = Array[String](["Socialite- I have come with a proposition.", "Socialite- Our family has supported you since your great-great-grandfather came to power. ", "Socialite- What better way to show our support and strength in unity than to join families?", "You- What are you getting at?", "Socialite- It’s prime time for you to continue your lineage. ", "Socialite- I have a daughter around your age who is interested.", "Advisor- Our village is in a state of panic; our people are living in fear.", "Advisor- Is now really the time for a wedding?", "Socialite- I wouldn’t pass up this opportunity. ", "Socialite- Think of the power you’d gain with one of the village’s strongest families backing you directly."])
-greenDialogue = Array[String](["You- Thank you for the opportunity.", "You- I'll accept your proposal.", "You- Though, I would like to meet your daughter first.", "Socialite- Of course. I'll let her know the good news.", "Socialite- My family will continue to help you."])
-redDialogue = Array[String](["You- Thank you for the opportunity.", "You- Respectfully, I'll have to decline.", "Socialite- How unfortunate.", "Socialite- You'll regret this."])
-advisorAppearsAtLine = 6
-NPCPortrait = 3
+openingDialogue = Array[String](["Socialite - I have come with a proposition.", "Socialite - Our family has supported you since your great-great-grandfather came to power. ", "Socialite - What better way to show our support and strength in unity than to join families?", "You - What are you getting at?", "Socialite - It’s prime time for you to continue your lineage. ", "Socialite - I have a daughter around your age who is interested.", "Advisor - Our village is in a state of panic; our people are living in fear.", "Advisor - Is now really the time for a wedding?", "Socialite - I wouldn’t pass up this opportunity. ", "Socialite - Think of the power you’d gain with one of the village’s strongest families backing you directly."])
+greenDialogue = Array[String](["You - Thank you for the opportunity.", "You - I'll accept your proposal.", "You - Though, I would like to meet your daughter first.", "Socialite - Of course. I'll let her know the good news.", "Socialite - My family will continue to help you."])
+redDialogue = Array[String](["You - Thank you for the opportunity.", "You - Respectfully, I'll have to decline.", "Socialite - How unfortunate.", "Socialite - You'll regret this."])
+neutralAudio = ExtResource("2_2q2ow")
+choice1Audio = ExtResource("2_3vlq1")
+choice2Audio = ExtResource("3_1yev1")
+advisorArrivalAudio = ExtResource("1_a4raq")
+greenChoiceText = "Accept the offer"
+redChoiceText = "Decline the offer"
+advisorAppearsAtLine = 7
+NPCPortrait = 2
+useAdvisorPrivateTalk = true
+advisorPrivateOpeningDialogue = Array[String](["Advisor - I wonder what it feels like to be the one in power."])
+advisorPrivateGreenDialogue = Array[String](["You - It feels… great.", "You - Knowing that I get to do good for my people. That my decisions mean something.", "Advisor - What if your decisions aren’t as important as you think?", "Advisor- What if you’re making the wrong choices?", "You - Then that's something I have to live with."])
+advisorPrivateRedDialogue = Array[String](["You - It’s stressful.", "You - I constantly worry if I’m making the right decisions.", "Advisor - And what if the decisions you’re making don’t have as much as an impact as you think?", "You - I only hope, for my consciousness’ sake."])
+advisorPrivateGreenChoiceText = "Amazing"
+advisorPrivateRedChoiceText = "Stressful"
+advisorPrivateNeutralAudio = ExtResource("1_a4raq")
+advisorPrivateChoice1Audio = ExtResource("2_1yev1")
+advisorPrivateChoice2Audio = ExtResource("2_1yev1")
+green_choice_gives_points = true
+triggers_checkpoint = true
+checkpoint_number = 7
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

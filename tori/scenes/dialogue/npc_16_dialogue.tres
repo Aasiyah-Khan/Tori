@@ -1,14 +1,36 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://b1bpaqawq8460"]
 
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_byhwg"]
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="1_mmc3d"]
+[ext_resource type="AudioStream" uid="uid://d047787gbt088" path="res://assets/audio/lieutenant_positive.wav" id="2_n4ixc"]
+[ext_resource type="AudioStream" uid="uid://cg2xttfhk6ws4" path="res://assets/audio/advisor_positive.wav" id="2_x0l6x"]
+[ext_resource type="AudioStream" uid="uid://dudldcvcgkr8a" path="res://assets/audio/advisor_negative.wav" id="3_0lq4k"]
+[ext_resource type="AudioStream" uid="uid://djh8w0as3ecka" path="res://assets/audio/lieutenant_negative.wav" id="3_x0l6x"]
+[ext_resource type="AudioStream" uid="uid://da4w5u7cyyg8g" path="res://assets/audio/lieutenant_neutral.wav" id="4_0lq4k"]
 
 [resource]
 script = ExtResource("1_byhwg")
-openingDialogue = Array[String](["Lieutenant- You called me?", "You- With the threat of the Marriac Commune on the horizon, it is crucial that we are prepared.", "You- How are the new recruits?", "Lieutenant- They are still new to everything, but are driven individuals. ", "Lieutenant- Our army isn’t the best at offense, but our defensive capabilities are what we take pride in.", "Advisor- I think we should work on offense then.", "Lieutenant- In such a short amount of time, I’m unsure how much we could improve.", "Advisor- The Marriac Commune may come in a month, or they may come in a year. ", "Advisor- We do not know how much time we have, but remaining purely defensive may prove to be the cause of our downfall. ", "Lieutenant- What do you think, Chief?"])
-greenDialogue = Array[String](["You- If defense is what we are best at, then let’s perfect our defensive strategies. ", "You- After all, the Marriac Commune is more likely to come sooner rather than later.", "Lieutenant- I’ll make sure to double our training time so that even the new recruits are ready."])
+openingDialogue = Array[String](["Lieutenant - You called me?", "You - With the threat of the Mariac Commune on the horizon, it is crucial that we are prepared.", "You - How are the new recruits?", "Lieutenant - They are still new to everything, but are driven individuals. ", "Lieutenant - Our army isn’t the best at offense, but our defensive capabilities are what we take pride in.", "Advisor - I think we should work on offense then.", "Lieutenant - In such a short amount of time, I’m unsure how much we could improve.", "Advisor - The Mariac Commune may come in a month, or they may come in a year. ", "Advisor - We do not know how much time we have, but remaining purely defensive may prove to be the cause of our downfall. ", "Lieutenant - What do you think, Chief?"])
+greenDialogue = Array[String](["You - If defense is what we are best at, then let’s perfect our defensive strategies. ", "You - After all, the Mariac Commune is more likely to come sooner rather than later.", "Lieutenant - I’ll make sure to double our training time so that even the new recruits are ready."])
 redDialogue = Array[String](["You- My advisor is right; we need to be able to fight back.", "You- Start training the army in offensive formations.", "Lieutenant- As you wish.", "Lieutenant- I’ll make sure to double our training time so that even the new recruits are ready."])
+neutralAudio = ExtResource("4_0lq4k")
+choice1Audio = ExtResource("2_n4ixc")
+choice2Audio = ExtResource("3_x0l6x")
+advisorArrivalAudio = ExtResource("1_mmc3d")
 greenChoiceText = "Work on Defense"
 redChoiceText = "Work on Offense"
-advisorAppearsAtLine = 5
-NPCPortrait = 2
+advisorAppearsAtLine = 6
+NPCPortrait = 1
+useAdvisorPrivateTalk = true
+advisorPrivateOpeningDialogue = Array[String](["Advisor - Do you really think we stand a chance against the Mariac Commune?"])
+advisorPrivateGreenDialogue = Array[String](["You - Our army’s defensive capabilities rival other nations.", "You - If anyone can stand a chance against the Mariac Commune, it is us.", "Advisor - Even if the more powerful Tori villages have already collapsed?", "You - They didn’t go down without a fight.", "You - The Mariac Commune has been weakened. They have a false sense of security.", "Advisor - I hope you are correct.", "Advisor - For our people’s sakes."])
+advisorPrivateRedDialogue = Array[String](["You - I am trying to keep myself optimistic.", "You - I fear that if the other villages were destroyed so easily, what makes us stand a chance?", "Advisor - Then why do you keep trying?", "You - Giving up would be a dishonor to our people.", "You - Even if we go down, I hope that we fought our hardest.", "Advisor - What’s the point of honor if you’re dead?", "Advisor - I’d much rather survive than die in the name of some false sense of honor.", "You - And that’s where we are different."])
+advisorPrivateGreenChoiceText = "Yes"
+advisorPrivateRedChoiceText = "No"
+advisorPrivateNeutralAudio = ExtResource("1_mmc3d")
+advisorPrivateChoice1Audio = ExtResource("2_x0l6x")
+advisorPrivateChoice2Audio = ExtResource("3_0lq4k")
+green_choice_gives_points = true
+triggers_checkpoint = true
+checkpoint_number = 5
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

@@ -1,14 +1,33 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://dhcpsi3tkbjxk"]
 
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="1_edkwo"]
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_myxhd"]
+[ext_resource type="AudioStream" uid="uid://cg2xttfhk6ws4" path="res://assets/audio/advisor_positive.wav" id="2_3ig8l"]
+[ext_resource type="AudioStream" uid="uid://dudldcvcgkr8a" path="res://assets/audio/advisor_negative.wav" id="3_3t4dn"]
+[ext_resource type="AudioStream" uid="uid://da4w5u7cyyg8g" path="res://assets/audio/lieutenant_neutral.wav" id="4_k22xn"]
 
 [resource]
 script = ExtResource("1_myxhd")
 openingDialogue = Array[String](["Lieutenant - The neighboring village is doing construction by our border line. ", "Lieutenant - Their workers keep picking fights with my men.", "Lieutenant - If we don’t do something soon, a huge fight might arise. ", "Advisor - Apologies for being late. My caravan was travelling at a snail’s pace, if you get what I mean.", "Advisor - Border disputes again? ", "Advisor - Pardon my intrusion, but shouldn’t you put your foot down this time? ", "Advisor - The other villages will think you’re a pushover if you keep letting them test our borders.", "Advisor - Wouldn’t it do you good to fight back instead of trying to negotiate?"])
 greenDialogue = Array[String](["You - For too long has our village been looked down upon", "You - Show those men that they shouldn't mess with us or our border."])
-redDialogue = Array[String](["You - I think it's best if we try to keep good relations with the neighboring villages.", "You - I'll send a delegate to talk with their chief.", "Advisor- As you wish."])
-greenChoiceText = " Tell the Lieutenant to have his men stand their ground"
+redDialogue = Array[String](["You - I think it's best if we try to keep good relations with the neighboring villages.", "You - I'll send a delegate to talk with their chief.", "Advisor - As you wish."])
+neutralAudio = ExtResource("4_k22xn")
+choice1Audio = ExtResource("2_3ig8l")
+choice2Audio = ExtResource("3_3t4dn")
+advisorArrivalAudio = ExtResource("1_edkwo")
+greenChoiceText = "Tell the Lieutenant to have his men stand their ground"
 redChoiceText = "Send a delegate to negotiate with the village"
 advisorAppearsAtLine = 4
 NPCPortrait = 1
+useAdvisorPrivateTalk = true
+advisorPrivateOpeningDialogue = Array[String](["Advisor - I think the lieutenant is much too stiff."])
+advisorPrivateGreenDialogue = Array[String](["You - Yeah, he’s a bit uptight.", "You - I guess you have to be if you command an entire army.", "You - Our village’s safety is in his hands.", "Advisor - Oh great, now you’re starting to sound like him."])
+advisorPrivateRedDialogue = Array[String](["You - He’s just doing his job.", "Advisor - Still, it’s no crime to crack a smile every now and then."])
+advisorPrivateGreenChoiceText = "Agree"
+advisorPrivateRedChoiceText = "Disagree"
+advisorPrivateNeutralAudio = ExtResource("1_edkwo")
+advisorPrivateChoice1Audio = ExtResource("2_3ig8l")
+advisorPrivateChoice2Audio = ExtResource("3_3t4dn")
+red_choice_gives_points = true
+triggers_checkpoint = true
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

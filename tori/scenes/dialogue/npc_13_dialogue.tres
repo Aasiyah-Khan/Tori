@@ -1,12 +1,18 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://ce5f8fdygp7gb"]
 
+[ext_resource type="AudioStream" uid="uid://cg2xttfhk6ws4" path="res://assets/audio/advisor_positive.wav" id="1_22adu"]
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_58mnc"]
+[ext_resource type="AudioStream" uid="uid://dudldcvcgkr8a" path="res://assets/audio/advisor_negative.wav" id="2_vcwy0"]
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="3_bmy3f"]
 
 [resource]
 script = ExtResource("1_58mnc")
-openingDialogue = Array[String](["Advisor- I took a walk through the village the other day. ", "Advisor- The people are worried about the Marriac Commune.", "Advisor- Everyone seems… on edge.", "You- Which is why we need to make as many preparations possible.", "You- to put everyone’s minds at ease.", "Advisor- Perhaps it would’ve been best to try to keep the common citizen in the dark.", "Advisor- What’s the point of living in fear if you can’t do anything about it?"])
+openingDialogue = Array[String](["Advisor - I took a walk through the village the other day. ", "Advisor - The people are worried about the Marriac Commune.", "Advisor - Everyone seems… on edge.", "You - Which is why we need to make as many preparations possible.", "You - to put everyone’s minds at ease.", "Advisor-  Perhaps it would’ve been best to try to keep the common citizen in the dark.", "Advisor - What’s the point of living in fear if you can’t do anything about it?"])
 greenDialogue = Array[String](["You- If I had the power to keep rumors away, then our people wouldn’t live in fear.", "Advisor- Fear is a powerful tool."])
 redDialogue = Array[String](["You- People have the right to be informed about what’s happening around them.", "Advisor- Even if it brings them fear?", "Advisor- Fear is a powerful tool.", "You- So is information.", "Advisor- Only when used correctly."])
+neutralAudio = ExtResource("3_bmy3f")
+choice1Audio = ExtResource("1_22adu")
+choice2Audio = ExtResource("2_vcwy0")
 greenChoiceText = "Agree"
 redChoiceText = "Disagree"
 useAdvisorPortrait = true

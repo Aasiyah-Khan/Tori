@@ -1,12 +1,19 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://chmu4kuwxtsfh"]
 
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_2ujwi"]
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="1_bmg21"]
+[ext_resource type="AudioStream" uid="uid://cg2xttfhk6ws4" path="res://assets/audio/advisor_positive.wav" id="2_fj4hv"]
+[ext_resource type="AudioStream" uid="uid://dudldcvcgkr8a" path="res://assets/audio/advisor_negative.wav" id="3_qpihy"]
 
 [resource]
 script = ExtResource("1_2ujwi")
 openingDialogue = Array[String](["Advisor- I think the lieutenant is much too stiff."])
 greenDialogue = Array[String](["You- Yeah, he’s a bit uptight.", "You- I guess you have to be if you command an entire army.", "You- Our village’s safety is in his hands.", "Advisor- Oh great, now you’re starting to sound like him."])
 redDialogue = Array[String](["You- He’s just doing his job.", "Advisor- Still, it’s no crime to crack a smile every now and then."])
+neutralAudio = ExtResource("1_bmg21")
+choice1Audio = ExtResource("2_fj4hv")
+choice2Audio = ExtResource("3_qpihy")
+advisorArrivalAudio = ExtResource("1_bmg21")
 greenChoiceText = "Agree"
 redChoiceText = "Disagree"
 useAdvisorPortrait = true

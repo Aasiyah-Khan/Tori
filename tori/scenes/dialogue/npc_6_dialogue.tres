@@ -1,14 +1,32 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://djcv3xory3b25"]
 
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="1_2x0tb"]
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_6nh5t"]
+[ext_resource type="AudioStream" uid="uid://bxd8vynobvjun" path="res://assets/audio/oldman_positive.wav" id="1_a2l8g"]
+[ext_resource type="AudioStream" uid="uid://d2i5s8qch6q84" path="res://assets/audio/oldman_negative.wav" id="2_w7h8l"]
+[ext_resource type="AudioStream" uid="uid://qhm341k56xtf" path="res://assets/audio/oldman_neutral.wav" id="3_ak0s2"]
+[ext_resource type="AudioStream" uid="uid://cg2xttfhk6ws4" path="res://assets/audio/advisor_positive.wav" id="3_ys5cn"]
 
 [resource]
 script = ExtResource("1_6nh5t")
-openingDialogue = Array[String](["Villager- The roads are in bad condition.", "Villager- Just yesterday I tripped over a pothole. ", "Advisor- He’s just clumsy. I used the roads the other day, and they weren’t that bad.", "Advisor- We can’t waste important resources on frivolous things, especially with war on the horizon.", "Villager- That’s just rude. I can hear you, you know!", "Villager- Our snails need the best roads so that they can travel smoothly.", "Villager- Our snails above everything."])
+openingDialogue = Array[String](["Villager - The roads are in bad condition.", "Villager - Just yesterday I tripped over a pothole. ", "Advisor - He’s just clumsy. I used the roads the other day, and they weren’t that bad.", "Advisor - We can’t waste important resources on frivolous things, especially with war on the horizon.", "Villager - That’s just rude. I can hear you, you know!", "Villager - Our snails need the best roads so that they can travel smoothly.", "Villager - Our snails above everything."])
 greenDialogue = Array[String](["You - Our snails above everything.", "You - I will send workers to repair the roads as soon as possible.", "You - After all, we owe the snails everything."])
-redDialogue = Array[String](["You - My advisor is right.", "Villager- You’re just like all the other members of high society.", "Villager- You don’t care unless it affects you directly."])
+redDialogue = Array[String](["You - My advisor is right.", "Villager - You’re just like all the other members of high society.", "Villager - You don’t care unless it affects you directly."])
+neutralAudio = ExtResource("3_ak0s2")
+choice1Audio = ExtResource("1_a2l8g")
+choice2Audio = ExtResource("2_w7h8l")
+advisorArrivalAudio = ExtResource("1_2x0tb")
 greenChoiceText = "Fix the road"
 redChoiceText = "Save repairs for later"
-advisorAppearsAtLine = 2
-NPCPortrait = 1
+advisorAppearsAtLine = 4
+useAdvisorPrivateTalk = true
+advisorPrivateOpeningDialogue = Array[String](["Advisor - It is normal for the roads in the village’s poorer areas to be less intact.", "Advisor - I grew up with broken roads filled with potholes and trash."])
+advisorPrivateGreenDialogue = Array[String](["Advisor - Of course.", "Advisor - It was the villager’s fake concern for the snails that made me upset.", "Advisor - He only cares for his own comfort, not for the snails that have a higher status in society than himself.", "You - I see… I guess I know nothing of how the lower class lives and thinks.", "You - Thank you for this eye-opener.", "Advisor - I only wish for the best of all our people."])
+advisorPrivateRedDialogue = Array[String](["Advisor - It is not that I didn’t want the roads fixed…", "Advisor - It’s just not urgent right now.", "Advisor - The villager’s fake concern for the snails made me upset.", "Advisor - He only cares for his own comfort, not for the snails that have a higher status in society than himself.", "You - I see… I guess I know nothing of how the lower class lives and thinks.", "You - Thank you for this eye-opener.", "Advisor - I only wish for the best of all our people."])
+advisorPrivateGreenChoiceText = "Is that not a reason to fix the roads?"
+advisorPrivateRedChoiceText = "Then why didn’t you want the roads fixed?"
+advisorPrivateNeutralAudio = ExtResource("1_2x0tb")
+advisorPrivateChoice1Audio = ExtResource("3_ys5cn")
+advisorPrivateChoice2Audio = ExtResource("3_ys5cn")
+green_choice_gives_points = true
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

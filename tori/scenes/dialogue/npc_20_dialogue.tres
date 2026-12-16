@@ -1,14 +1,25 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bwf1bk7y82dgm"]
 
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_awein"]
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="1_e1jmc"]
+[ext_resource type="AudioStream" uid="uid://djh8w0as3ecka" path="res://assets/audio/lieutenant_negative.wav" id="2_te2w8"]
+[ext_resource type="AudioStream" uid="uid://d047787gbt088" path="res://assets/audio/lieutenant_positive.wav" id="3_sywh0"]
+[ext_resource type="AudioStream" uid="uid://da4w5u7cyyg8g" path="res://assets/audio/lieutenant_neutral.wav" id="4_dw350"]
 
 [resource]
 script = ExtResource("1_awein")
-openingDialogue = Array[String](["Lieutenanat - With the Marriac Commune creeping ever closer, I think it’d be best if we sent some scouts so that we can get warned ahead of time.", "You- That’s a great idea. ", "Lieutenant- With limited men, I cannot send too many scouts. ", "Lieutenant- Where do you think it best to send them?", "Advisor- I suggest you send them on the northern and southern ends of our borders where they connect with other villages.", "Lieutenant- While that is true, that is a lot of ground to cover. ", "Lieutenant- Perhaps only sending them in one direction would be smarter?", "Advisor- Nonsense, then there’d be a chance that we’d be attacked without knowing on the other side.", "Lieutenant- I fear we don’t have the men for that.", "Advisor- We only need one or two good scouts for both sides."])
-greenDialogue = Array[String](["You- I fear my advisor is right", "Advisor- Fear?", "You- We need to keep an eye on both sides of our border.", "You- Send two scouts on each side.", "Lieutenant- As you wish."])
-redDialogue = Array[String](["You- Perhaps we should send scouts to only one side.", "You- Which side is more likely to be invaded from?", "Lieutenant- Most likely the north.", "You- Then send some scouts in that direction, and bolster our defenses in the south just in case.", "Lieutenant- Yes, Sir!"])
+openingDialogue = Array[String](["Lieutenant - With the Mariac Commune creeping ever closer, I think it’d be best if we sent some scouts so that we can get warned ahead of time.", "You - That’s a great idea. ", "Lieutenant - With limited men, I cannot send too many scouts. ", "Lieutenant - Where do you think it best to send them?", "Advisor - I suggest you send them on the northern and southern ends of our borders where they connect with other villages.", "Lieutenant - While that is true, that is a lot of ground to cover. ", "Lieutenant - Perhaps only sending them in one direction would be smarter?", "Advisor - Nonsense, then there’d be a chance that we’d be attacked without knowing on the other side.", "Lieutenant - I fear we don’t have the men for that.", "Advisor - We only need one or two good scouts for both sides."])
+greenDialogue = Array[String](["You - I fear my advisor is right", "Advisor - Fear?", "You - We need to keep an eye on both sides of our border.", "You - Send two scouts on each side.", "Lieutenant - As you wish."])
+redDialogue = Array[String](["You - Perhaps we should send scouts to only one side.", "You - Which side is more likely to be invaded from?", "Lieutenant - Most likely the north.", "You - Then send some scouts in that direction, and bolster our defenses in the south just in case.", "Lieutenant - Yes, Sir!"])
+neutralAudio = ExtResource("4_dw350")
+choice1Audio = ExtResource("2_te2w8")
+choice2Audio = ExtResource("3_sywh0")
+advisorArrivalAudio = ExtResource("1_e1jmc")
 greenChoiceText = "Send scouts on both sides"
 redChoiceText = "Send scouts to one side"
-advisorAppearsAtLine = 4
-NPCPortrait = 2
+advisorAppearsAtLine = 5
+NPCPortrait = 1
+green_choice_gives_points = true
+triggers_checkpoint = true
+checkpoint_number = 6
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

@@ -1,12 +1,20 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://dlqas53w1ykks"]
 
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_36rj7"]
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="1_cn5op"]
+[ext_resource type="AudioStream" uid="uid://bxd8vynobvjun" path="res://assets/audio/oldman_positive.wav" id="2_2d7dx"]
+[ext_resource type="AudioStream" uid="uid://d2i5s8qch6q84" path="res://assets/audio/oldman_negative.wav" id="3_4m56m"]
+[ext_resource type="AudioStream" uid="uid://qhm341k56xtf" path="res://assets/audio/oldman_neutral.wav" id="4_qsjgn"]
 
 [resource]
 script = ExtResource("1_36rj7")
 openingDialogue = Array[String](["Villager - After months of trying, I have finally gotten an audience with you.", "Villager - Please listen to my request, or rather, complaint.", "You - Go on.", "Villager - My neighbor has been very suspicious recently.", "Villager - I see him leaving for somewhere every night.", "Villager - I think he’s up to something."])
 greenDialogue = Array[String](["You - Okay, I'll send someone to keep an eye on him.", "You - Thank you for bringing this to my attention."])
 redDialogue = Array[String](["You - Surely he's not up to anything nefarious."])
+neutralAudio = ExtResource("4_qsjgn")
+choice1Audio = ExtResource("2_2d7dx")
+choice2Audio = ExtResource("3_4m56m")
+advisorArrivalAudio = ExtResource("1_cn5op")
 greenChoiceText = "Investigate"
 redChoiceText = "Leave it"
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

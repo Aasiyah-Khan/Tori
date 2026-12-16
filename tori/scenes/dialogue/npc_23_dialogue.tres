@@ -1,13 +1,27 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bu6g572py4ikl"]
 
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="1_8xu76"]
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_vanji"]
+[ext_resource type="AudioStream" uid="uid://dudldcvcgkr8a" path="res://assets/audio/advisor_negative.wav" id="2_d2h5d"]
+[ext_resource type="AudioStream" uid="uid://cus45xl2tvda1" path="res://assets/audio/seer_negative.wav" id="3_sdpbd"]
+[ext_resource type="AudioStream" uid="uid://dlvy7llultxad" path="res://assets/audio/seer_neutral.wav" id="4_prgw5"]
 
 [resource]
 script = ExtResource("1_vanji")
-openingDialogue = Array[String](["Advisor- What brings you here, Wise One?", "Seer- I seek an audience with the Chief, not of the silver-tongued courtier.", "You- I understand. Advisor, please leave the room for a minute.", "Advisor- Chief, surely this is an unnecessary—", "You- That’s an order.", "*You wait for the advisor to leave before nodding at the Seer*", "You- Continue.", "Seer- I advise you to remain vigilant around your advisor. ", "Seer- I fear he isn’t who he claims to be.", "You- Are you saying he’s a spy?", "Seer- Perhaps…", "You- What makes you say that?", "Seer- The snails whispered their concern a fortnight ago.", "Seer- My belated arrival is due to your courtier’s efforts to impede me.", "You- The Marriac Commune would never accept help from someone that isn’t one of their own.", "You- They are far too proud for that.", "Seer- Don’t be so sure to jump to conclusions.", "Seer- I only came to warn you."])
-greenDialogue = Array[String](["*You address your guards.*", "You- Bring in my advisor.", "*Your advisor walks in, flanked by two guards.*", "Advisor- What did the eccentric mystic say this time?", "Seer- …", "You- Are you a spy?", "Advisor- What? That’s preposterous—", "You- ANSWER ME!", "Advisor- What’re you going to do if I am?", "You- Guards, take him away.", "Advisor- It’s too late anyway.", "Advisor- I won’t be in a cell for long.", "Advisor- You’ll see."])
-redDialogue = Array[String](["You- I will heed your warnings.", "You- But my advisor is also very helpful, despite his flaws.", "You- I think I’ll keep him around", "Seer- Careful not to play into his hands."])
+openingDialogue = Array[String](["Advisor - What brings you here, Wise One?", "Seer - I seek an audience with the Chief, not of the silver-tongued courtier.", "You - I understand. Advisor, please leave the room for a minute.", "Advisor - Chief, surely this is an unnecessary—", "You - That’s an order.", "*You wait for the advisor to leave before nodding at the Seer*", "You - Continue.", "Seer - I advise you to remain vigilant around your advisor. ", "Seer - I fear he isn’t who he claims to be.", "You - Are you saying he’s a spy?", "Seer - Perhaps…", "You - What makes you say that?", "Seer - The snails whispered their concern a fortnight ago.", "Seer - My belated arrival is due to your courtier’s efforts to impede me.", "You - The Mariac Commune would never accept help from someone that isn’t one of their own.", "You - They are far too proud for that.", "Seer - Don’t be so sure to jump to conclusions.", "Seer - I only came to warn you."])
+greenDialogue = Array[String](["*You address your two guards.*", "*Your advisor walks in, flanked and in custody.*", "Advisor - What did the eccentric mystic say this time?", "Seer - …", "You - Are you a spy?", "Advisor - What? That’s preposterous—", "You - ANSWER ME!", "Advisor - What’re you going to do if I am?", "You - Guards, take him away.", "Advisor - It’s too late anyway.", "Advisor - I won’t be in a cell for long.", "Advisor - You’ll see."])
+redDialogue = Array[String](["*Your advisor is walking back.*", "You - *You whisper* I will heed your warnings.", "You - But my advisor is also very helpful, despite his flaws.", "You - I think I’ll keep him around", "Seer - Careful not to play into his hands."])
+neutralAudio = ExtResource("4_prgw5")
+choice1Audio = ExtResource("2_d2h5d")
+choice2Audio = ExtResource("3_sdpbd")
+advisorArrivalAudio = ExtResource("1_8xu76")
 greenChoiceText = "Confront your advisor"
 redChoiceText = "Keep an eye on your advisor"
-NPCPortrait = 4
+useAdvisorPortrait = true
+advisorAppearsAtLine = 18
+advisorDisappearAtLine = 6
+NPCPortrait = 3
+green_choice_gives_points = true
+triggers_checkpoint = true
+checkpoint_number = 8
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"

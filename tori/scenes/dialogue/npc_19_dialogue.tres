@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_l643p")
 openingDialogue = Array[String](["Advisor- Do you think anyone from the other villages survived the attacks from the Marriac Commune?"])
-greenDialogue = Array[String](["You- I do not think the Marriac Commune is thorough in their annihilation.", "You- There must’ve been some survivors amist the wake of their destruction.", "Advisor- If that’s the case, where do you think they are now?", "You- Hopefully far away from all of this. ", "You- Starting a new life, carrying on the legacy of our people.", "Advisor- If if they fled to another Tori village?", "You- Then I fear they might experience the horrors of invasion again."])
+greenDialogue = Array[String](["You I do not think the Marriac Commune is thorough in their annihilation.", "You- There must’ve been some survivors amist the wake of their destruction.", "Advisor- If that’s the case, where do you think they are now?", "You- Hopefully far away from all of this. ", "You- Starting a new life, carrying on the legacy of our people.", "Advisor- If if they fled to another Tori village?", "You- Then I fear they might experience the horrors of invasion again."])
 redDialogue = Array[String](["You- From the report we just got, I fear it is rather unlikely.", "You- The Marraic Commune ruthlessly reduced those villages to rubble.", "You- I only hope there were some survivors.", "Advisor- If that’s the case, do we even stand a chance?", "You- I am trying to remain optimistic. "])
 greenChoiceText = "Yes"
 redChoiceText = "No"

@@ -724,11 +724,118 @@ _data = {
 &"pop_up": SubResource("Animation_pfpkg")
 }
 
+[sub_resource type="Animation" id="Animation_y5p1q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Transition Scene:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vgemh"]
+resource_name = "fade_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Transition Scene:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vgyrp"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Transition Scene:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8i1dc"]
+_data = {
+&"RESET": SubResource("Animation_y5p1q"),
+&"fade_in": SubResource("Animation_vgemh"),
+&"fade_out": SubResource("Animation_vgyrp")
+}
+
+[sub_resource type="Animation" id="Animation_8i1dc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../WeekText:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_bs0vg"]
+resource_name = "fade_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../WeekText:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_iudf7"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../WeekText:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6jbrq"]
+_data = {
+&"RESET": SubResource("Animation_8i1dc"),
+&"fade_in": SubResource("Animation_bs0vg"),
+&"fade_out": SubResource("Animation_iudf7")
+}
+
 [node name="DialogueManager" type="CanvasLayer" unique_id=903628950]
 script = ExtResource("1_jbixp")
 
 [node name="Transition Scene" type="Control" parent="." unique_id=661753926]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -747,7 +854,6 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="WeekText" type="Control" parent="." unique_id=2076339190]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 845.0
@@ -788,9 +894,9 @@ position = Vector2(243, 418)
 scale = Vector2(0.1945476, 0.1945476)
 sprite_frames = SubResource("SpriteFrames_slwpf")
 autoplay = "default"
+frame_progress = 0.48305425
 
 [node name="RememberText" type="Control" parent="." unique_id=1822841631]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -1078,9 +1184,9 @@ color = Color(18.892157, 18.892157, 18.892157, 1)
 z_index = 3
 layout_mode = 0
 offset_left = 7.0
-offset_top = 1.0
+offset_top = 4.0
 offset_right = 1156.0
-offset_bottom = 107.0
+offset_bottom = 110.0
 theme_override_colors/font_shadow_color = Color(0.23921569, 0.24313726, 0.19607843, 1)
 theme_override_colors/font_outline_color = Color(0.23921569, 0.24313726, 0.19607843, 1)
 label_settings = SubResource("LabelSettings_2h45r")
@@ -1258,6 +1364,7 @@ offset_top = 553.0
 offset_right = 96.0
 offset_bottom = 576.0
 theme_override_colors/font_color = Color(0.24313726, 0.68235296, 0.40392157, 1)
+theme_override_colors/font_shadow_color = Color(0.33395064, 0.33400127, 0.27701852, 1)
 theme_override_fonts/font = ExtResource("11_qbc2s")
 theme_override_font_sizes/font_size = 24
 text = "Green Text"
@@ -1270,12 +1377,18 @@ offset_top = 605.0
 offset_right = 79.0
 offset_bottom = 628.0
 theme_override_colors/font_color = Color(0.6745098, 0.19607843, 0.19607843, 1)
+theme_override_colors/font_shadow_color = Color(0.33395064, 0.33400127, 0.27701852, 1)
 theme_override_fonts/font = ExtResource("11_qbc2s")
 theme_override_font_sizes/font_size = 24
 text = "Red Text"
 
 [node name="Timer" type="Timer" parent="." unique_id=277816518]
 wait_time = 0.05
+
+[node name="TypingAudio" type="AudioStreamPlayer2D" parent="." unique_id=1281338815]
+stream = ExtResource("7_jf0e1")
+volume_db = -4.0
+pitch_scale = 0.45
 
 [node name="NPC1_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2055588651]
 libraries/ = SubResource("AnimationLibrary_jcw1y")
@@ -1299,10 +1412,22 @@ libraries/ = SubResource("AnimationLibrary_y5p1q")
 [node name="AdvisorNPC_AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1615757351]
 libraries/ = SubResource("AnimationLibrary_t6t0s")
 
-[node name="TypingAudio" type="AudioStreamPlayer2D" parent="." unique_id=1281338815]
-stream = ExtResource("7_jf0e1")
-volume_db = -4.0
-pitch_scale = 0.45
+[node name="TransitionAnimation" type="AnimationPlayer" parent="." unique_id=213433064]
+root_node = NodePath("../RememberText/VillagerRemember")
+libraries/ = SubResource("AnimationLibrary_8i1dc")
+
+[node name="TransitionAnimation2" type="AnimationPlayer" parent="." unique_id=1202221731]
+root_node = NodePath("../RememberText/VillagerRemember")
+libraries/ = SubResource("AnimationLibrary_6jbrq")
+
+[node name="NPCAudio" type="Node2D" parent="." unique_id=1218972884]
+
+[node name="NPCVoice" type="AudioStreamPlayer2D" parent="NPCAudio" unique_id=1022572393]
+volume_db = 24.0
+
+[node name="CheckpointTimer" type="Timer" parent="." unique_id=809220729]
+wait_time = 2.0
+one_shot = true
 
 [connection signal="input_event" from="ButtonContainer/GreenButton" to="ButtonContainer/GreenButton" method="_on_input_event"]
 [connection signal="mouse_entered" from="ButtonContainer/GreenButton" to="ButtonContainer/GreenButton" method="_on_mouse_entered"]

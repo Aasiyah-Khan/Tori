@@ -19,10 +19,27 @@ var current_npc: NPCController #The 3DAnimatedSprite with the npcScript (the dat
 #Integer to organize the NPC Order
 var next_npc_index = 0 #Starts with the first NPC
 
+#Checks if this NPC has a second private conversation
+var has_second_private_talk = false
+
+#Checkpoint Information
+var pending_checkpoint: bool = false
+var pending_checkpoint_number: int = 1
+
 #Timer Used to Spawn NPC's
 @onready var spawn_timer: Timer = $"../SpawnTimer"
 
+#Reference to Dialogue Manager
+@onready var dialogue_manager: CanvasLayer = $"../DialogueManager"
+
 func _ready() -> void:
+	
+	#Connect the signal to this function
+	#Connect to Advisor private conversation
+	dialogue_manager.advisor_private_talk_finished.connect(_on_advisor_private_talk_finished)
+	
+	dialogue_manager.advisor_second_private_talk_finished.connect(_on_advisor_second_private_talk_finished)
+	
 	#Hide all NPCs when the game starts
 	for npc in npc_list:
 		npc.hide()
@@ -57,11 +74,69 @@ func activate_next_npc():
 	next_npc_index += 1
 
 func _on_npc_finished(npc: NPCController):
+
+	#Check if this NPC has private Advisor conversations
+	var has_private_talk = npc.dialogue_data.useAdvisorPrivateTalk
+	has_second_private_talk = npc.dialogue_data.useSecondAdvisorPrivateTalk
+
+	#Save checkpoint information BEFORE deleting the NPC
+	pending_checkpoint = npc.dialogue_data.triggers_checkpoint
+	pending_checkpoint_number = npc.dialogue_data.checkpoint_number
+
 	#Delete previous NPC
-	npc.queue_free() #deletes nodes or NPC in this context
-	
-	spawn_timer.start() #Start the timer to spawn the next NPC in line
+	npc.queue_free()
+
+	#Start first Advisor private conversation if enabled
+	if has_private_talk == true:
+		dialogue_manager.start_advisor_private_talk()
+
+	#Start second Advisor private conversation if there is no first one
+	elif has_second_private_talk == true:
+		dialogue_manager.start_second_advisor_private_talk()
+
+	else:
+		finish_npc_sequence()
 
 
 func _on_spawn_timer_timeout() -> void:
 	activate_next_npc() #when the timer is done activate the next npc
+
+#Called when Advisor private conversation finishes
+func _on_advisor_private_talk_finished():
+	
+	if has_second_private_talk == true:
+		dialogue_manager.start_second_advisor_private_talk()
+	
+	else:
+		finish_npc_sequence()
+
+
+#Called when Second Advisor private conversation finishes
+func _on_advisor_second_private_talk_finished():
+	
+	has_second_private_talk = false
+	
+	finish_npc_sequence()
+
+
+func finish_npc_sequence():
+
+	#Check if this NPC triggers a checkpoint
+	if pending_checkpoint == true:
+
+		#Save the checkpoint number
+		var checkpoint_to_run = pending_checkpoint_number
+
+		#Reset checkpoint information
+		pending_checkpoint = false
+
+		#Run the checkpoint and wait for the result
+		var can_continue = await dialogue_manager.run_checkpoint(checkpoint_to_run)
+
+		#Only spawn the next NPC if the player passed
+		if can_continue == true:
+			spawn_timer.start()
+
+	else:
+		#No checkpoint, continue normally
+		spawn_timer.start()

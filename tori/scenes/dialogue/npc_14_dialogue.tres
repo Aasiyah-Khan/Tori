@@ -1,14 +1,35 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://db8fuyug0pkpt"]
 
 [ext_resource type="Script" uid="uid://br4ab8xxtyphg" path="res://scripts/dialogue_data.gd" id="1_htpsg"]
+[ext_resource type="AudioStream" uid="uid://cg2xttfhk6ws4" path="res://assets/audio/advisor_positive.wav" id="1_rwin1"]
+[ext_resource type="AudioStream" uid="uid://bpmpf8b5cbri1" path="res://assets/audio/advisor_neutral.wav" id="2_fnhe7"]
+[ext_resource type="AudioStream" uid="uid://dbsf1bktes2qb" path="res://assets/audio/wealthy_positive.wav" id="3_ym3wd"]
+[ext_resource type="AudioStream" uid="uid://dbwvw8vyy1l26" path="res://assets/audio/wealthy_negative.wav" id="4_k0jql"]
+[ext_resource type="AudioStream" uid="uid://d07cdr4wyi4p8" path="res://assets/audio/wealthy_neutral.wav" id="5_d6rdf"]
 
 [resource]
 script = ExtResource("1_htpsg")
-openingDialogue = Array[String](["Diplomat- I have urgent news. The largest of our villages have been targeted by the Marriac Commune.", "Diplomat- The head chief of the Tori requests help from every tribe who is able. ", "You- How dire is the situation?", "You- As you know, our village isn’t the largest… sending men to other villages may leave us vulnerable. ", "Diplomat- The chief deems it to be crucial in preserving the Tori.", "Advisor- And why should we help the larger tribes when they haven’t helped us at all?", "Advisor- Would they even help us if we were attacked?", "Diplomat- That doesn’t matter.", "Diplomat- What matters is following the chief’s orders"])
-greenDialogue = Array[String](["You- I apologize for my advisor’s slip of tongue.", "You- I’ll send men right away.", "You- Our leader’s wishes are of upmost importance.", "Diplomat- I will notify him of your cooperation."])
-redDialogue = Array[String](["You- Apologies, but I don’t think we can afford to send soldiers to other villages.", "You- Send my regards to the chief.", "Diplomat- As you wish.", "Diplomat- He will be most displeased."])
+openingDialogue = Array[String](["Diplomat - I have urgent news. The largest of our villages have been targeted by the Mariac Commune.", "Diplomat - The head chief of the Tori requests help from every tribe who is able. ", "You - How dire is the situation?", "You - As you know, our village isn’t the largest… sending men to other villages may leave us vulnerable. ", "Diplomat - The chief deems it to be crucial in preserving the Tori.", "Advisor - And why should we help the larger tribes when they haven’t helped us at all?", "Advisor - Would they even help us if we were attacked?", "Diplomat - That doesn’t matter.", "Diplomat - What matters is following the chief’s orders"])
+greenDialogue = Array[String](["You - I apologize for my advisor’s slip of tongue.", "You - I’ll send men right away.", "You - Our leader’s wishes are of upmost importance.", "Diplomat - I will notify him of your cooperation."])
+redDialogue = Array[String](["You - Apologies, but I don’t think we can afford to send soldiers to other villages.", "You - Send my regards to the chief.", "Diplomat - As you wish.", "Diplomat - He will be most displeased."])
+neutralAudio = ExtResource("5_d6rdf")
+choice1Audio = ExtResource("3_ym3wd")
+choice2Audio = ExtResource("4_k0jql")
+advisorArrivalAudio = ExtResource("2_fnhe7")
 greenChoiceText = "Send some of your soldiers to the other villages"
 redChoiceText = "Agree with the Advisor"
-advisorAppearsAtLine = 5
-NPCPortrait = 5
+advisorAppearsAtLine = 6
+NPCPortrait = 4
+useAdvisorPrivateTalk = true
+advisorPrivateOpeningDialogue = Array[String](["Advisor- I bet that diplomat has traveled across the nations, meeting all kinds of people.", "Advisor - What’s your opinion on the snake people?", "You - They are…"])
+advisorPrivateGreenDialogue = Array[String](["You - They are a resilient people.", "You - Using camouflage and deception to stay on top.", "Advisor - If anyone can win against the Mariac Commune, it is them.", "You - Perhaps we should ask for their help.", "Advisor - You know they don’t help without any incentive."])
+advisorPrivateRedDialogue = Array[String](["You - They are a deceptive bunch of people.", "You - You can never tell what they’re thinking, they hide behind their tongues.", "Advisor - I admire that about them.", "You - Using deception as a means to an end is abhorrent.", "Advisor - One should use all the tools at their disposal."])
+advisorPrivateGreenChoiceText = "Resilient"
+advisorPrivateRedChoiceText = "Deceptive"
+advisorPrivateNeutralAudio = ExtResource("2_fnhe7")
+advisorPrivateChoice1Audio = ExtResource("1_rwin1")
+advisorPrivateChoice2Audio = ExtResource("1_rwin1")
+red_choice_gives_points = true
+triggers_checkpoint = true
+checkpoint_number = 4
 metadata/_custom_type_script = "uid://br4ab8xxtyphg"
