@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("1_58mnc")
-openingDialogue = Array[String](["Advisor - I took a walk through the village the other day. ", "Advisor - The people are worried about the Marriac Commune.", "Advisor - Everyone seems… on edge.", "You - Which is why we need to make as many preparations possible.", "You - to put everyone’s minds at ease.", "Advisor-  Perhaps it would’ve been best to try to keep the common citizen in the dark.", "Advisor - What’s the point of living in fear if you can’t do anything about it?"])
+openingDialogue = Array[String](["Advisor - I took a walk through the village the other day. ", "Advisor - The people are worried about the Marriac Commune.", "Advisor - Everyone seems... on edge.", "You - Which is why we need to make as many preparations possible.", "You - to put everyone’s minds at ease.", "Advisor-  Perhaps it would’ve been best to try to keep the common citizen in the dark.", "Advisor - What’s the point of living in fear if you can’t do anything about it?"])
 greenDialogue = Array[String](["You- If I had the power to keep rumors away, then our people wouldn’t live in fear.", "Advisor- Fear is a powerful tool."])
 redDialogue = Array[String](["You- People have the right to be informed about what’s happening around them.", "Advisor- Even if it brings them fear?", "Advisor- Fear is a powerful tool.", "You- So is information.", "Advisor- Only when used correctly."])
 neutralAudio = ExtResource("3_bmy3f")

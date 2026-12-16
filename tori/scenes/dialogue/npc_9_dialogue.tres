@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_lljf4")
 openingDialogue = Array[String](["Advisor- I hate wealthy people who think they’re entitled to everything.", "Advisor- They’re always stepping over others to keep their precious shells.", "Advisor- Anything to stay at the top."])
-greenDialogue = Array[String](["You- Aren’t you a bit like that?", "Advisor- *Scoffs* You’re right. I’d do anything to stay at the top.", "Advisor- But that’s because I clawed my way up here all by myself.", "Advisor- I deserve to be where I am.", "Advisor- I wasn’t handed anything on a silver platter.", "You- …"])
-redDialogue = Array[String](["You- Do you hate them because of your impoverished background?", "Advisor- How it feels to have nothing.", "You- *I understand more than he thinks…*", "You- I guess not."])
+greenDialogue = Array[String](["You- Aren’t you a bit like that?", "Advisor- *Scoffs* You’re right. I’d do anything to stay at the top.", "Advisor- But that’s because I clawed my way up here all by myself.", "Advisor- I deserve to be where I am.", "Advisor- I wasn’t handed anything on a silver platter.", "You- ..."])
+redDialogue = Array[String](["You- Do you hate them because of your impoverished background?", "Advisor- How it feels to have nothing.", "You- *I understand more than he thinks...*", "You- I guess not."])
 greenChoiceText = "Compare them to him"
 redChoiceText = "Bring up his past"
 useAdvisorPortrait = true

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_5nwuj")
 openingDialogue = Array[String](["Advisor- I wonder what it feels like to be the one in power."])
-greenDialogue = Array[String](["You- It feels… great.", "You- Knowing that I get to do good for my people. That my decisions mean something.", "Advisor- What if your decisions aren’t as important as you think?", "Advisor- What if you’re making the wrong choices?", "You- Then that's something I have to live with."])
+greenDialogue = Array[String](["You- It feels... great.", "You- Knowing that I get to do good for my people. That my decisions mean something.", "Advisor- What if your decisions aren’t as important as you think?", "Advisor- What if you’re making the wrong choices?", "You- Then that's something I have to live with."])
 redDialogue = Array[String](["You- It’s stressful.", "You- I constantly worry if I’m making the right decisions.", "Advisor- And what if the decisions you’re making don’t have as much as an impact as you think?", "You- I only hope, for my consciousness’ sake."])
 greenChoiceText = "Amazing"
 redChoiceText = "Stressful"

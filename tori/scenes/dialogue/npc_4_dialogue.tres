@@ -11,8 +11,8 @@
 [resource]
 script = ExtResource("1_6lcvh")
 openingDialogue = Array[String](["Seer - The snails have their eyestalks craned toward the sky.", "Seer - I fear disaster is imminent.", "You - What do you mean?", "Seer - I mean exactly as I say. ", "Seer - If we don’t make preparations, we are doomed.", "Seer - Time moves not at a snail's pace, but as fast as a bird's wingbeats.", "Advisor - Perhaps we should heed the seer’s advice. ", "Advisor - Allow me to make preparations."])
-greenDialogue = Array[String](["You - This threat you speak of… It’s the Mariac Commune, correct?", "Seer - Time will only tell.", "You - I’ll entrust my advisor to take care of it.", "You - He’s just as capable as I am, if not more.", "Seer - As you wish."])
-redDialogue = Array[String](["You - This threat you speak of… It’s the Mariac Commune, correct?", "Seer - Time will only tell.", "You - I believe it would be best if I personally oversaw the preparations.", "You - We need to do all we can in preparation for whatever disaster.", "Advisor - I will help as best I can."])
+greenDialogue = Array[String](["You - This threat you speak of... It’s the Mariac Commune, correct?", "Seer - Time will only tell.", "You - I’ll entrust my advisor to take care of it.", "You - He’s just as capable as I am, if not more.", "Seer - As you wish."])
+redDialogue = Array[String](["You - This threat you speak of... It’s the Mariac Commune, correct?", "Seer - Time will only tell.", "You - I believe it would be best if I personally oversaw the preparations.", "You - We need to do all we can in preparation for whatever disaster.", "Advisor - I will help as best I can."])
 neutralAudio = ExtResource("6_c1o4y")
 choice1Audio = ExtResource("4_bs1x7")
 choice2Audio = ExtResource("5_0x68a")
